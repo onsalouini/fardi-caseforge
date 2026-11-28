@@ -1,0 +1,113 @@
+# Double annotation à l'aveugle : annoter seul, sans voir le fichier de l'autre annotateur.
+# Ne modifier que les crochets : le texte doit rester identique au caractère près.
+@annotateur: ali+boutheina (arbitrage)
+# Jeu tunisien (Lot B Gold, G2) : passages bruts rédigés par Ali, sans annotation. ÉVALUATION SEULEMENT.
+# 12 documents : les documents pairs sont la version en lettres arabes des documents impairs (arabizi).
+
+@doc: tun_ali_01
+@ecriture: arabizi
+@lang: mixte
+el [machine ta3 el injection](EQUIPEMENT) ta7et mel sbe7, 3andha [3otla sghira](PROCESSUS) w ma tnajemch tkemel el commande. 3ayetli [Si Mourad](PERSONNE) 3al [71 234 567](DONNEE_SENSIBLE) w 9alli jay.
+[Sté Plastique Sfax](ORG), lot [L-2024-118](DONNEE_SENSIBLE), el machine reference [KM-450](EQUIPEMENT) 3andha vibration kbira, lazem n7ottou el commande 9bal el jom3a.
+mail mte3 el chef: [mourad.benali@plastique-sfax.tn](DONNEE_SENSIBLE), 9alli el [production te7t 60%](INDICATEUR) w el delai mte3 el client [Sté Delta](ORG) fi [Tunis](SITE) 9rib ykoun fil khatar.
+fi el atelier [ZI Poudriere 2](SITE), el technicien [Ali Trabelsi](PERSONNE) 9al el [moteur](EQUIPEMENT) mte3 el machine 3andou [s5ana 3alia](INDICATEUR), 7ajet zayda 3al [85 degrés](INDICATEUR).
+[Lella Amel](PERSONNE) mel qualité t7eb ta3ref 9adech [el wa9te 7atet fi el production](INDICATEUR), 9alelha el chef: [4 sa3at](INDICATEUR) w el [rebut zed 12%](INDICATEUR).
+
+@doc: tun_ali_02
+@ecriture: arabe
+@lang: ar
+[الماكينة متاع الحقن](EQUIPEMENT) طاحت من الصباح، عندها [عطب صغير](PROCESSUS) وما تنجمش تكمل الكوموند. عيّطت على [السي مراد](PERSONNE) على [71 234 567](DONNEE_SENSIBLE) وقاللي جاي.
+[شركة بلاستيك صفاقس](ORG)، اللوط [L-2024-118](DONNEE_SENSIBLE)، الماكينة المرجع [KM-450](EQUIPEMENT) فيها اهتزاز كبير، لازم نحطّوا الكوموند قبل الجمعة.
+الميل متاع الشاف: [mourad.benali@plastique-sfax.tn](DONNEE_SENSIBLE)، قاللي [الإنتاج تحت 60%](INDICATEUR) والديلي متاع الحريف [شركة دلتا](ORG) في [تونس](SITE) قريب يكون في الخطر.
+في الأتولييه [ZI Poudriere 2](SITE)، التقني [علي الطرابلسي](PERSONNE) قال [الموتور](EQUIPEMENT) متاع الماكينة عندو [حرارة عالية](INDICATEUR)، حاجة زايدة على [85 درجة](INDICATEUR).
+[لالّة أمل](PERSONNE) من الجودة تحب تعرف قدّاش [الوقت حطّت في الإنتاج](INDICATEUR)، قاللها الشاف: [4 سوايع](INDICATEUR) وال[ريبو زاد 12%](INDICATEUR).
+
+@doc: tun_ali_03
+@ecriture: arabizi
+@lang: mixte
+[Sté Métal Tunis](ORG), el fournisseur [Sté Acier Nord](ORG) 3andou prix [2.450 DT/kg](DONNEE_SENSIBLE), ama 9alli lazem nzidou [8%](INDICATEUR) 3al commande el jeya. Chnowa ra2yek [Si Hatem](PERSONNE)?
+n7eb nnegocier m3a [Si Hatem](PERSONNE) mel [Sté Acier Nord](ORG) 3al prix mte3 el lot [450 tonnes](PRODUIT), houwa 3ared [2.380 DT/kg](DONNEE_SENSIBLE) w e7na n7ebbou [2.250](DONNEE_SENSIBLE).
+mail mte3 el fournisseur: [hatem.gharbi@acier-nord.tn](DONNEE_SENSIBLE), 9al el delai [15 joum](INDICATEUR) w el prix yesker 3al [2.500 DT/kg](DONNEE_SENSIBLE) 3al commande 9bal 30/11.
+fi [ZI Ben Arous](SITE), el conteneur mte3 el fer 3andou [450 tonnes](PRODUIT), el fournisseur y7eb yzid [8%](INDICATEUR) 3al prix 9dim, 3andna [contrainte budget 120k DT](CONTRAINTE).
+[Lella Sonia](PERSONNE) mel achats 9alet lazem n9assou el prix 3al [2.300 DT/kg](DONNEE_SENSIBLE), w si non n7awlou 3al fournisseur [Sté Metal Sousse](ORG) fi [Sousse](SITE).
+
+@doc: tun_ali_04
+@ecriture: arabe
+@lang: ar
+[شركة معادن تونس](ORG)، المورّد [شركة فولاذ الشمال](ORG) عندو بري [2.450 دينار/كغ](DONNEE_SENSIBLE)، أما قاللي لازم نزيدو [8%](INDICATEUR) على الكوموند الجاية. شنوّة رأيك [سي حاتم](PERSONNE)؟
+نحب نتفاوض مع [سي حاتم](PERSONNE) من [شركة فولاذ الشمال](ORG) على بري اللوط [450 طن](PRODUIT)، هو عارض [2.380 دينار/كغ](DONNEE_SENSIBLE) واحنا نحبّو [2.250](DONNEE_SENSIBLE).
+الميل متاع المورّد: [hatem.gharbi@acier-nord.tn](DONNEE_SENSIBLE)، قال الديلي [15 يوم](INDICATEUR) والبري يسكر على [2.500 دينار/كغ](DONNEE_SENSIBLE) على الكوموند قبل 30/11.
+في [ZI بن عروس](SITE)، الكونتينر متاع الحديد عندو [450 طن](PRODUIT)، المورّد يحب يزيد [8%](INDICATEUR) على البري القديم، عندنا [قيد ميزانية 120 ألف دينار](CONTRAINTE).
+[لالّة سنية](PERSONNE) من المشتريات قالت لازم ننقصو البري على [2.300 دينار/كغ](DONNEE_SENSIBLE)، وإلا نتحوّلو على المورّد [شركة معادن سوسة](ORG) في [سوسة](SITE).
+
+@doc: tun_ali_05
+@ecriture: arabizi
+@lang: mixte
+[Sté Agro Sfax](ORG), el client [Sté Marché Tunis](ORG) 9al el livraison mte3 lot [L-2024-207](DONNEE_SENSIBLE) t3atlet [5 joum](INDICATEUR), w el produit 3andou [3% défaut](INDICATEUR). 3ayetli 3al [98 765 432](DONNEE_SENSIBLE).
+mail mte3 el client: [client@marche-tunis.tn](DONNEE_SENSIBLE), 9al el lot [L-2024-207](DONNEE_SENSIBLE) mte3 el [tomate](PRODUIT) 3andou [12% défaut](INDICATEUR) w y7eb remboursement [4.500 DT](DONNEE_SENSIBLE).
+fi [ZI Thyna](SITE), el [camion](EQUIPEMENT) mte3 el livraison t3attel 3al frontière [3 jours](INDICATEUR), el client [Sté Marché Tunis](ORG) y7eb y9ass el commande 9al [30% pénalité](CONTRAINTE).
+[Si Nabil](PERSONNE) mel service client 9al el lot [L-2024-207](DONNEE_SENSIBLE) wasel n9ess [40 carton](INDICATEUR) w el qualité mte3 el produit mahich behia, 3ayet 3al [98 765 432](DONNEE_SENSIBLE).
+[Lella Rim](PERSONNE) 9alet el client [Sté Marché Tunis](ORG) 3andou contrat [C-2024-88](DONNEE_SENSIBLE), w el retard [5 joum](INDICATEUR) 3al delai, lazem n3tiw remise [5%](INDICATEUR) walla nkhesrou el client.
+
+@doc: tun_ali_06
+@ecriture: arabe
+@lang: ar
+[شركة أغرو صفاقس](ORG)، الحريف [شركة سوق تونس](ORG) قال الديليفري متاع اللوط [L-2024-207](DONNEE_SENSIBLE) تعطّل [5 أيام](INDICATEUR)، والمنتوج عندو [3% عيب](INDICATEUR). عيّطلي على [98 765 432](DONNEE_SENSIBLE).
+الميل متاع الحريف: [client@marche-tunis.tn](DONNEE_SENSIBLE)، قال اللوط [L-2024-207](DONNEE_SENSIBLE) متاع [الطماطم](PRODUIT) عندو [12% عيب](INDICATEUR) ويحب تعويض [4.500 دينار](DONNEE_SENSIBLE).
+في [ZI ثينة](SITE)، ال[كاميون](EQUIPEMENT) متاع الديليفري تعطّل على الحدود [3 أيام](INDICATEUR)، الحريف [شركة سوق تونس](ORG) يحب ينقص الكوموند قال [30% خطية](CONTRAINTE).
+[سي نبيل](PERSONNE) من خدمة الحرفاء قال اللوط [L-2024-207](DONNEE_SENSIBLE) وصل ناقص [40 كرتونة](INDICATEUR) والجودة متاع المنتوج ماهيش باهية، عيّط على [98 765 432](DONNEE_SENSIBLE).
+[لالّة ريم](PERSONNE) قالت الحريف [شركة سوق تونس](ORG) عندو كونترا [C-2024-88](DONNEE_SENSIBLE)، والتأخير [5 أيام](INDICATEUR) على الديلي، لازم نعطيو تخفيض [5%](INDICATEUR) وإلا نخسرو الحريف.
+
+@doc: tun_ali_07
+@ecriture: arabizi
+@lang: mixte
+compte rendu réunion qualité mte3 [Sté Textile Monastir](ORG), el [taux de rebut wasel 7.2%](INDICATEUR) fi chhar novembre, w el [audit ISO 9001](PROCESSUS) mazel 3andna [3 non-conformités](INDICATEUR).
+fi [ZI Ksar Hellal](SITE), [Si Karim](PERSONNE) 9al el [machine te3 el tissage](EQUIPEMENT) 3andha [12% rebut](INDICATEUR) 3al lot [T-2024-55](DONNEE_SENSIBLE), lazem [plan d'action](PROCESSUS) 9bal 15/12.
+mail mte3 [Lella Ines](PERSONNE): [ines.bouaziz@textile-monastir.tn](DONNEE_SENSIBLE), 9alet el [audit ISO interne](PROCESSUS) 3andou [3 non-conformités](INDICATEUR), w el [taux de rebut 7.2%](INDICATEUR) 3ali 3al objectif [5%](CONTRAINTE).
+el réunion mte3 qualité 9al el [rebut wasel 7.2%](INDICATEUR) w el [production 3andha 8500 pièce/jour](INDICATEUR), lazem n9assou el rebut l [5%](CONTRAINTE) 9bal el audit 20/12.
+[Si Karim](PERSONNE) 9al el [machine te3 el couture](EQUIPEMENT) 3andha [s5ana 95 degrés](INDICATEUR) w el [rebut zed 2%](INDICATEUR), lazem maintenance 9bal el audit ISO fi [Sté Textile Monastir](ORG).
+
+@doc: tun_ali_08
+@ecriture: arabe
+@lang: ar
+تقرير اجتماع الجودة متاع [شركة نسيج المنستير](ORG)، [نسبة الريبو وصلت 7.2%](INDICATEUR) في شهر نوفمبر، والأوديت [ISO 9001](PROCESSUS) مازل عندنا [3 عدم مطابقة](INDICATEUR).
+في [ZI قصر هلال](SITE)، [سي كريم](PERSONNE) قال [الماكينة متاع النسيج](EQUIPEMENT) فيها [12% ريبو](INDICATEUR) على اللوط [T-2024-55](DONNEE_SENSIBLE)، لازم [خطة عمل](PROCESSUS) قبل 15/12.
+الميل متاع [لالّة إيناس](PERSONNE): [ines.bouaziz@textile-monastir.tn](DONNEE_SENSIBLE)، قالت الأوديت [ISO الداخلي](PROCESSUS) عندو [3 عدم مطابقة](INDICATEUR)، و[نسبة الريبو 7.2%](INDICATEUR) عالية على الهدف [5%](CONTRAINTE).
+الاجتماع متاع الجودة قال [الريبو وصل 7.2%](INDICATEUR) و[الإنتاج عندو 8500 قطعة/يوم](INDICATEUR)، لازم ننقصو الريبو ل [5%](CONTRAINTE) قبل الأوديت 20/12.
+[سي كريم](PERSONNE) قال [الماكينة متاع الخياطة](EQUIPEMENT) عندها [حرارة 95 درجة](INDICATEUR) وال[ريبو زاد 2%](INDICATEUR)، لازم صيانة قبل الأوديت ISO في [شركة نسيج المنستير](ORG).
+
+@doc: tun_ali_09
+@ecriture: arabizi
+@lang: mixte
+[Sté Mécanique Sousse](ORG), el [taux d'absentéisme wasel 11%](INDICATEUR) fi chhar novembre, w el [heures sup zedou 320 sa3a](INDICATEUR) 3al atelier.
+[Si Fethi](PERSONNE) mel RH 9al el matricule [4471](DONNEE_SENSIBLE) 3andou [8 jours absence](INDICATEUR) fi chhar, w lazem entretien 9bal 10/12.
+mail mte3 [Lella Amel](PERSONNE): [amel.rh@mecanique-sousse.tn](DONNEE_SENSIBLE), 9alet el [heures sup 320 sa3a](INDICATEUR) fi novembre, w el [budget 12.000 DT](CONTRAINTE), lazem n9assou [15%](INDICATEUR).
+fi [ZI Sidi Abdelhamid](SITE), el atelier 3andou [45 3amel](INDICATEUR), [5 menhom absent 3 jours](INDICATEUR), el [taux 11%](INDICATEUR) 3ali 3al objectif [6%](CONTRAINTE).
+[Si Fethi](PERSONNE) 9al el contrat [C-2024-31](DONNEE_SENSIBLE) mte3 3amel fil atelier y7eb yzid heures sup, ama el budget mahouch kif kif, lazem décision 9bal el jom3a.
+
+@doc: tun_ali_10
+@ecriture: arabe
+@lang: ar
+[شركة ميكانيك سوسة](ORG)، [نسبة الغياب وصلت 11%](INDICATEUR) في شهر نوفمبر، وال[ساعات الإضافية زادو 320 ساعة](INDICATEUR) على الأتولييه.
+[سي فتحي](PERSONNE) من الموارد البشرية قال الماتريكول [4471](DONNEE_SENSIBLE) عندو [8 أيام غياب](INDICATEUR) في الشهر، ولازم مقابلة قبل 10/12.
+الميل متاع [لالّة أمل](PERSONNE): [amel.rh@mecanique-sousse.tn](DONNEE_SENSIBLE)، قالت ال[ساعات الإضافية 320 ساعة](INDICATEUR) في نوفمبر، والميزانية [12.000 دينار](CONTRAINTE)، لازم ننقصو [15%](INDICATEUR).
+في [ZI سيدي عبد الحميد](SITE)، الأتولييه عندو [45 عامل](INDICATEUR)، [5 منهم غايبين 3 أيام](INDICATEUR)، النسبة [11%](INDICATEUR) عالية على الهدف [6%](CONTRAINTE).
+[سي فتحي](PERSONNE) قال الكونترا [C-2024-31](DONNEE_SENSIBLE) متاع عامل في الأتولييه يحب يزيد ساعات إضافية، أما الميزانية ماهيش كيف كيف، لازم قرار قبل الجمعة.
+
+@doc: tun_ali_11
+@ecriture: arabizi
+@lang: mixte
+[Sté Chimie Gabes](ORG), ana el stagiaire [Yassine](PERSONNE), 9yest el pH mte3 el produit lot [G-2024-19](DONNEE_SENSIBLE) w l9it [8.4](INDICATEUR), normalement [7.0-7.5](CONTRAINTE). N3ayet 3al [Si Hichem](PERSONNE) 3al [22 334 455](DONNEE_SENSIBLE).
+mail mte3 [Si Hichem](PERSONNE): [hichem.encadrant@chimie-gabes.tn](DONNEE_SENSIBLE), el mesure mte3 la [viscosité lot G-2024-19 waslet 1200 cP](INDICATEUR), el spécification [900-1000 cP](CONTRAINTE), lazem contrôle.
+fi laboratoire [ZI Gabes](SITE), el stagiaire [Yassine](PERSONNE) 9al el [machine te3 el analyse](EQUIPEMENT) 3andha [erreur 0.3](INDICATEUR), w el mesure mte3 el [densité 1.18 g/cm3](INDICATEUR).
+[Si Hichem](PERSONNE) 9al el rapport mte3 el stagiaire lazem ykoun fih [5 mesures](INDICATEUR) 3al lot [G-2024-19](DONNEE_SENSIBLE), w el valeur mte3 el [température 78 degrés](INDICATEUR) 3al [réacteur R-2](EQUIPEMENT).
+[Lella Salma](PERSONNE) mel labo 9alet el mesure mte3 el [pH 8.4](INDICATEUR) mahich fi spécification, lazem n3awdou el analyse 3al lot [G-2024-19](DONNEE_SENSIBLE) 9bal el jom3a.
+
+@doc: tun_ali_12
+@ecriture: arabe
+@lang: ar
+[شركة كيمياء قابس](ORG)، أنا المتربّص [ياسين](PERSONNE)، قست الـ pH متاع المنتوج لوط [G-2024-19](DONNEE_SENSIBLE) ولقيت [8.4](INDICATEUR)، عادي [7.0-7.5](CONTRAINTE). نعيّط على [سي هشام](PERSONNE) على [22 334 455](DONNEE_SENSIBLE).
+الميل متاع [سي هشام](PERSONNE): [hichem.encadrant@chimie-gabes.tn](DONNEE_SENSIBLE)، القيس متاع [اللزوجة لوط G-2024-19 وصل 1200 cP](INDICATEUR)، المواصفة [900-1000 cP](CONTRAINTE)، لازم مراقبة.
+في مخبر [ZI قابس](SITE)، المتربّص [ياسين](PERSONNE) قال [الماكينة متاع التحليل](EQUIPEMENT) عندها [خطأ 0.3](INDICATEUR)، والقيس متاع [الكثافة 1.18 g/cm3](INDICATEUR).
+[سي هشام](PERSONNE) قال التقرير متاع المتربّص لازم يكون فيه [5 قياسات](INDICATEUR) على اللوط [G-2024-19](DONNEE_SENSIBLE)، والقيمة متاع [الحرارة 78 درجة](INDICATEUR) على [المفاعل R-2](EQUIPEMENT).
+[لالّة سلمى](PERSONNE) من المخبر قالت القيس متاع الـ [pH 8.4](INDICATEUR) ماهيش في المواصفة، لازم نعاودو التحليل على اللوط [G-2024-19](DONNEE_SENSIBLE) قبل الجمعة.
