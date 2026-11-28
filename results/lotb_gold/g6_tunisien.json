@@ -1,0 +1,338 @@
+{
+  "split": "jeu tunisien (data/lotb/tunisien/tunisien.jsonl, évaluation seulement)",
+  "n_passages": 60,
+  "n_documents": 12,
+  "systemes": {
+    "union_seuil": {
+      "-": {
+        "resultat": {
+          "fuite": {
+            "n_occurrences": 140,
+            "n_documents": 12,
+            "global": {
+              "n": 140,
+              "fuites": 61,
+              "taux": 0.4357142857142857,
+              "totales": 46,
+              "partielles": 15,
+              "taux_totale": 0.32857142857142857,
+              "taux_partielle": 0.10714285714285714,
+              "ic95": [
+                0.37322217619442144,
+                0.4965540384170331
+              ]
+            },
+            "par_etiquette": {
+              "ORG": {
+                "n": 28,
+                "fuites": 0,
+                "taux": 0.0,
+                "totales": 0,
+                "partielles": 0,
+                "taux_totale": 0.0,
+                "taux_partielle": 0.0,
+                "ic95": [
+                  0.0,
+                  0.0
+                ]
+              },
+              "PERSONNE": {
+                "n": 40,
+                "fuites": 36,
+                "taux": 0.9,
+                "totales": 35,
+                "partielles": 1,
+                "taux_totale": 0.875,
+                "taux_partielle": 0.025,
+                "ic95": [
+                  0.8085106382978723,
+                  1.0
+                ]
+              },
+              "SITE": {
+                "n": 16,
+                "fuites": 4,
+                "taux": 0.25,
+                "totales": 2,
+                "partielles": 2,
+                "taux_totale": 0.125,
+                "taux_partielle": 0.125,
+                "ic95": [
+                  0.06666666666666667,
+                  0.46166666666666656
+                ]
+              },
+              "DONNEE_SENSIBLE": {
+                "n": 56,
+                "fuites": 21,
+                "taux": 0.375,
+                "totales": 9,
+                "partielles": 12,
+                "taux_totale": 0.16071428571428573,
+                "taux_partielle": 0.21428571428571427,
+                "ic95": [
+                  0.26916666666666667,
+                  0.4754293520686963
+                ]
+              }
+            },
+            "par_langue": {
+              "ar": {
+                "n": 140,
+                "fuites": 61,
+                "taux": 0.4357142857142857,
+                "totales": 46,
+                "partielles": 15,
+                "taux_totale": 0.32857142857142857,
+                "taux_partielle": 0.10714285714285714,
+                "ic95": [
+                  0.37322217619442144,
+                  0.4965540384170331
+                ]
+              }
+            },
+            "par_source": {
+              "tun": {
+                "n": 140,
+                "fuites": 61,
+                "taux": 0.4357142857142857,
+                "totales": 46,
+                "partielles": 15,
+                "taux_totale": 0.32857142857142857,
+                "taux_partielle": 0.10714285714285714,
+                "ic95": [
+                  0.37322217619442144,
+                  0.4965540384170331
+                ]
+              }
+            },
+            "mixtes": {
+              "n": 70,
+              "fuites": 27,
+              "taux": 0.38571428571428573,
+              "totales": 18,
+              "partielles": 9,
+              "taux_totale": 0.2571428571428571,
+              "taux_partielle": 0.12857142857142856
+            },
+            "bootstrap": {
+              "unite": "doc_id",
+              "n_resamples": 1000,
+              "seed": 42
+            },
+            "sur_masquage": {
+              "global": {
+                "masques": 2251,
+                "hors_entites": 949,
+                "taux": 0.42159040426477123
+              },
+              "par_langue": {
+                "ar": {
+                  "masques": 2251,
+                  "hors_entites": 949,
+                  "taux": 0.42159040426477123
+                }
+              },
+              "par_source": {
+                "tun": {
+                  "masques": 2251,
+                  "hors_entites": 949,
+                  "taux": 0.42159040426477123
+                }
+              }
+            },
+            "passages_sans_masque": 0,
+            "methode": "masque"
+          },
+          "f1_caractere": {
+            "global": {
+              "p": 0.47474747474747475,
+              "r": 0.3357142857142857,
+              "f1": 0.39330543933054396
+            },
+            "par_etiquette": {
+              "ORG": {
+                "support_gold": 28,
+                "support_pred": 32,
+                "tp": 18,
+                "fp": 14,
+                "fn": 10,
+                "p": 0.5625,
+                "r": 0.6428571428571429,
+                "f1": 0.6
+              },
+              "PERSONNE": {
+                "support_gold": 40,
+                "support_pred": 4,
+                "tp": 3,
+                "fp": 1,
+                "fn": 37,
+                "p": 0.75,
+                "r": 0.075,
+                "f1": 0.13636363636363635
+              },
+              "SITE": {
+                "support_gold": 16,
+                "support_pred": 10,
+                "tp": 8,
+                "fp": 2,
+                "fn": 8,
+                "p": 0.8,
+                "r": 0.5,
+                "f1": 0.6153846153846154
+              },
+              "DONNEE_SENSIBLE": {
+                "support_gold": 56,
+                "support_pred": 53,
+                "tp": 18,
+                "fp": 35,
+                "fn": 38,
+                "p": 0.33962264150943394,
+                "r": 0.32142857142857145,
+                "f1": 0.3302752293577982
+              }
+            },
+            "par_langue": {
+              "ar": {
+                "p": 0.47474747474747475,
+                "r": 0.3357142857142857,
+                "f1": 0.39330543933054396
+              }
+            },
+            "par_source": {
+              "tun": {
+                "p": 0.47474747474747475,
+                "r": 0.3357142857142857,
+                "f1": 0.39330543933054396
+              }
+            },
+            "mixtes": {
+              "n_passages": 30,
+              "support_gold": 70,
+              "support_pred": 60,
+              "tp": 27,
+              "fp": 33,
+              "fn": 43
+            }
+          },
+          "sur_masquage_par_etiquette_gold": {
+            "O": 444,
+            "INDICATEUR": 207,
+            "CONTRAINTE": 70,
+            "EQUIPEMENT": 28,
+            "PROCESSUS": 25,
+            "PRODUIT": 6
+          }
+        },
+        "chiffres": {
+          "fuite": 0.4357142857142857,
+          "fuites": 61,
+          "totales": 46,
+          "partielles": 15,
+          "sur_masquage": 0.42159040426477123,
+          "f1": 0.39330543933054396,
+          "precision": 0.47474747474747475,
+          "rappel": 0.3357142857142857,
+          "mixtes:n": 70,
+          "mixtes:fuites": 27,
+          "fuite:ORG": 0.0,
+          "fuites:ORG": 0,
+          "n:ORG": 28,
+          "fuite:PERSONNE": 0.9,
+          "fuites:PERSONNE": 36,
+          "n:PERSONNE": 40,
+          "fuite:SITE": 0.25,
+          "fuites:SITE": 4,
+          "n:SITE": 16,
+          "fuite:DONNEE_SENSIBLE": 0.375,
+          "fuites:DONNEE_SENSIBLE": 21,
+          "n:DONNEE_SENSIBLE": 56,
+          "f1:ORG": 0.6,
+          "f1:PERSONNE": 0.13636363636363635,
+          "f1:SITE": 0.6153846153846154,
+          "f1:DONNEE_SENSIBLE": 0.3302752293577982,
+          "fuite:ar": 0.4357142857142857,
+          "fuites:ar": 61,
+          "n:ar": 140,
+          "f1:ar": 0.39330543933054396,
+          "fuite:tun": 0.4357142857142857,
+          "fuites:tun": 61,
+          "n:tun": 140,
+          "f1:tun": 0.39330543933054396,
+          "sur_masquage:ar": 0.42159040426477123,
+          "sur_masquage:tun": 0.42159040426477123,
+          "sm_car:O": 444,
+          "sm_car:INDICATEUR": 207,
+          "sm_car:CONTRAINTE": 70,
+          "sm_car:EQUIPEMENT": 28,
+          "sm_car:PROCESSUS": 25,
+          "sm_car:PRODUIT": 6
+        },
+        "par_ecriture": {
+          "arabe": {
+            "n_passages": 30,
+            "n": 70,
+            "fuite": {
+              "n": 70,
+              "fuites": 34,
+              "taux": 0.4857142857142857,
+              "totales": 28,
+              "partielles": 6,
+              "taux_totale": 0.4,
+              "taux_partielle": 0.08571428571428572,
+              "ic95": [
+                0.45161290322580644,
+                0.5357473544973544
+              ]
+            },
+            "sur_masquage": {
+              "masques": 921,
+              "hors_entites": 329,
+              "taux": 0.3572204125950054
+            },
+            "f1": {
+              "p": 0.5128205128205128,
+              "r": 0.2857142857142857,
+              "f1": 0.3669724770642202
+            },
+            "petit_effectif": false
+          },
+          "arabizi": {
+            "n_passages": 30,
+            "n": 70,
+            "fuite": {
+              "n": 70,
+              "fuites": 27,
+              "taux": 0.38571428571428573,
+              "totales": 18,
+              "partielles": 9,
+              "taux_totale": 0.2571428571428571,
+              "taux_partielle": 0.12857142857142856,
+              "ic95": [
+                0.3,
+                0.4936708860759494
+              ]
+            },
+            "sur_masquage": {
+              "masques": 1330,
+              "hors_entites": 620,
+              "taux": 0.46616541353383456
+            },
+            "f1": {
+              "p": 0.45,
+              "r": 0.38571428571428573,
+              "f1": 0.4153846153846154
+            },
+            "petit_effectif": false
+          },
+          "latin": {
+            "n_passages": 0,
+            "n": 0,
+            "petit_effectif": true
+          }
+        }
+      }
+    }
+  },
+  "predictions": null
+}
