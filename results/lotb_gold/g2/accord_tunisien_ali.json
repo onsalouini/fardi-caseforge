@@ -1,0 +1,4993 @@
+{
+  "annotateur_a": "ali",
+  "annotateur_b": "boutheina",
+  "cible": 0.7,
+  "global": {
+    "n_passages": 60,
+    "n_mots": 1662,
+    "kappa": 0.6364022737584736,
+    "accord_brut": 0.7478941034897714
+  },
+  "par_etiquette": {
+    "ORG": {
+      "kappa": 0.8238710224382519,
+      "mots_a": 82,
+      "mots_b": 98
+    },
+    "PERSONNE": {
+      "kappa": 0.8555650360257868,
+      "mots_a": 76,
+      "mots_b": 84
+    },
+    "SITE": {
+      "kappa": 0.8568331586579189,
+      "mots_a": 37,
+      "mots_b": 49
+    },
+    "DONNEE_SENSIBLE": {
+      "kappa": 0.7694946934490663,
+      "mots_a": 164,
+      "mots_b": 147
+    },
+    "PRODUIT": {
+      "kappa": 0.3820594105905861,
+      "mots_a": 10,
+      "mots_b": 21
+    },
+    "EQUIPEMENT": {
+      "kappa": 0.7403371961905789,
+      "mots_a": 38,
+      "mots_b": 53
+    },
+    "PROCESSUS": {
+      "kappa": 0.3532997677133327,
+      "mots_a": 19,
+      "mots_b": 85
+    },
+    "INDICATEUR": {
+      "kappa": 0.6060814666533816,
+      "mots_a": 225,
+      "mots_b": 238
+    },
+    "CONTRAINTE": {
+      "kappa": 0.32608136243479147,
+      "mots_a": 39,
+      "mots_b": 121
+    }
+  },
+  "par_ecriture": {
+    "arabe": {
+      "n_passages": 30,
+      "n_mots": 710,
+      "kappa": 0.6073963461707987,
+      "accord_brut": 0.7084507042253522
+    },
+    "arabizi": {
+      "n_passages": 30,
+      "n_mots": 952,
+      "kappa": 0.658000779489265,
+      "accord_brut": 0.7773109243697479
+    }
+  },
+  "desaccords": [
+    {
+      "passage_id": "tun_ali_01_p000",
+      "ecriture": "arabizi",
+      "text": "el machine ta3 el injection ta7et mel sbe7, 3andha 3otla sghira w ma tnajemch tkemel el commande. 3ayetli Si Mourad 3al 71 234 567 w 9alli jay.",
+      "seulement_a": [
+        {
+          "start": 3,
+          "end": 27,
+          "label": "EQUIPEMENT",
+          "text": "machine ta3 el injection"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 0,
+          "end": 27,
+          "label": "EQUIPEMENT",
+          "text": "el machine ta3 el injection"
+        }
+      ],
+      "mots_en_desaccord": 1,
+      "mots": [
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_01_p001",
+      "ecriture": "arabizi",
+      "text": "Sté Plastique Sfax, lot L-2024-118, el machine reference KM-450 3andha vibration kbira, lazem n7ottou el commande 9bal el jom3a.",
+      "seulement_a": [
+        {
+          "start": 0,
+          "end": 18,
+          "label": "ORG",
+          "text": "Sté Plastique Sfax"
+        },
+        {
+          "start": 24,
+          "end": 34,
+          "label": "DONNEE_SENSIBLE",
+          "text": "L-2024-118"
+        },
+        {
+          "start": 57,
+          "end": 63,
+          "label": "EQUIPEMENT",
+          "text": "KM-450"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 0,
+          "end": 18,
+          "label": "SITE",
+          "text": "Sté Plastique Sfax"
+        },
+        {
+          "start": 20,
+          "end": 34,
+          "label": "DONNEE_SENSIBLE",
+          "text": "lot L-2024-118"
+        },
+        {
+          "start": 39,
+          "end": 63,
+          "label": "EQUIPEMENT",
+          "text": "machine reference KM-450"
+        },
+        {
+          "start": 71,
+          "end": 86,
+          "label": "INDICATEUR",
+          "text": "vibration kbira"
+        },
+        {
+          "start": 102,
+          "end": 113,
+          "label": "PRODUIT",
+          "text": "el commande"
+        },
+        {
+          "start": 114,
+          "end": 127,
+          "label": "CONTRAINTE",
+          "text": "9bal el jom3a"
+        }
+      ],
+      "mots_en_desaccord": 14,
+      "mots": [
+        {
+          "mot": "Sté",
+          "a": "ORG",
+          "b": "SITE"
+        },
+        {
+          "mot": "Plastique",
+          "a": "ORG",
+          "b": "SITE"
+        },
+        {
+          "mot": "Sfax",
+          "a": "ORG",
+          "b": "SITE"
+        },
+        {
+          "mot": "lot",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "machine",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        },
+        {
+          "mot": "reference",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        },
+        {
+          "mot": "vibration",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "kbira",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "PRODUIT"
+        },
+        {
+          "mot": "commande",
+          "a": "O",
+          "b": "PRODUIT"
+        },
+        {
+          "mot": "9",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "bal",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "jom3a",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_01_p002",
+      "ecriture": "arabizi",
+      "text": "mail mte3 el chef: mourad.benali@plastique-sfax.tn, 9alli el production te7t 60% w el delai mte3 el client Sté Delta fi Tunis 9rib ykoun fil khatar.",
+      "seulement_a": [
+        {
+          "start": 61,
+          "end": 80,
+          "label": "INDICATEUR",
+          "text": "production te7t 60%"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 77,
+          "end": 80,
+          "label": "INDICATEUR",
+          "text": "60%"
+        },
+        {
+          "start": 86,
+          "end": 91,
+          "label": "CONTRAINTE",
+          "text": "delai"
+        },
+        {
+          "start": 137,
+          "end": 147,
+          "label": "CONTRAINTE",
+          "text": "fil khatar"
+        }
+      ],
+      "mots_en_desaccord": 5,
+      "mots": [
+        {
+          "mot": "production",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "te7t",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "delai",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "fil",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "khatar",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_01_p003",
+      "ecriture": "arabizi",
+      "text": "fi el atelier ZI Poudriere 2, el technicien Ali Trabelsi 9al el moteur mte3 el machine 3andou s5ana 3alia, 7ajet zayda 3al 85 degrés.",
+      "seulement_a": [
+        {
+          "start": 64,
+          "end": 70,
+          "label": "EQUIPEMENT",
+          "text": "moteur"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 6,
+          "end": 13,
+          "label": "SITE",
+          "text": "atelier"
+        },
+        {
+          "start": 79,
+          "end": 86,
+          "label": "EQUIPEMENT",
+          "text": "machine"
+        }
+      ],
+      "mots_en_desaccord": 3,
+      "mots": [
+        {
+          "mot": "atelier",
+          "a": "O",
+          "b": "SITE"
+        },
+        {
+          "mot": "moteur",
+          "a": "EQUIPEMENT",
+          "b": "O"
+        },
+        {
+          "mot": "machine",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_01_p004",
+      "ecriture": "arabizi",
+      "text": "Lella Amel mel qualité t7eb ta3ref 9adech el wa9te 7atet fi el production, 9alelha el chef: 4 sa3at w el rebut zed 12%.",
+      "seulement_a": [
+        {
+          "start": 42,
+          "end": 73,
+          "label": "INDICATEUR",
+          "text": "el wa9te 7atet fi el production"
+        },
+        {
+          "start": 92,
+          "end": 99,
+          "label": "INDICATEUR",
+          "text": "4 sa3at"
+        },
+        {
+          "start": 105,
+          "end": 118,
+          "label": "INDICATEUR",
+          "text": "rebut zed 12%"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 15,
+          "end": 22,
+          "label": "INDICATEUR",
+          "text": "qualité"
+        },
+        {
+          "start": 63,
+          "end": 73,
+          "label": "INDICATEUR",
+          "text": "production"
+        },
+        {
+          "start": 83,
+          "end": 90,
+          "label": "PERSONNE",
+          "text": "el chef"
+        },
+        {
+          "start": 92,
+          "end": 99,
+          "label": "CONTRAINTE",
+          "text": "4 sa3at"
+        },
+        {
+          "start": 105,
+          "end": 110,
+          "label": "PROCESSUS",
+          "text": "rebut"
+        },
+        {
+          "start": 115,
+          "end": 118,
+          "label": "INDICATEUR",
+          "text": "12%"
+        }
+      ],
+      "mots_en_desaccord": 13,
+      "mots": [
+        {
+          "mot": "qualité",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "el",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "wa9te",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "7",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "atet",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "fi",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "el",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "PERSONNE"
+        },
+        {
+          "mot": "chef",
+          "a": "O",
+          "b": "PERSONNE"
+        },
+        {
+          "mot": "4",
+          "a": "INDICATEUR",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "sa3at",
+          "a": "INDICATEUR",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "rebut",
+          "a": "INDICATEUR",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "zed",
+          "a": "INDICATEUR",
+          "b": "O"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_02_p000",
+      "ecriture": "arabe",
+      "text": "الماكينة متاع الحقن طاحت من الصباح، عندها عطب صغير وما تنجمش تكمل الكوموند. عيّطت على السي مراد على 71 234 567 وقاللي جاي.",
+      "seulement_a": [],
+      "seulement_b": [
+        {
+          "start": 20,
+          "end": 34,
+          "label": "PROCESSUS",
+          "text": "طاحت من الصباح"
+        },
+        {
+          "start": 66,
+          "end": 74,
+          "label": "PRODUIT",
+          "text": "الكوموند"
+        }
+      ],
+      "mots_en_desaccord": 4,
+      "mots": [
+        {
+          "mot": "طاحت",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "من",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "الصباح،",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "الكوموند",
+          "a": "O",
+          "b": "PRODUIT"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_02_p001",
+      "ecriture": "arabe",
+      "text": "شركة بلاستيك صفاقس، اللوط L-2024-118، الماكينة المرجع KM-450 فيها اهتزاز كبير، لازم نحطّوا الكوموند قبل الجمعة.",
+      "seulement_a": [
+        {
+          "start": 26,
+          "end": 36,
+          "label": "DONNEE_SENSIBLE",
+          "text": "L-2024-118"
+        },
+        {
+          "start": 54,
+          "end": 60,
+          "label": "EQUIPEMENT",
+          "text": "KM-450"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 20,
+          "end": 36,
+          "label": "DONNEE_SENSIBLE",
+          "text": "اللوط L-2024-118"
+        },
+        {
+          "start": 38,
+          "end": 60,
+          "label": "EQUIPEMENT",
+          "text": "الماكينة المرجع KM-450"
+        },
+        {
+          "start": 66,
+          "end": 77,
+          "label": "INDICATEUR",
+          "text": "اهتزاز كبير"
+        },
+        {
+          "start": 91,
+          "end": 99,
+          "label": "PRODUIT",
+          "text": "الكوموند"
+        },
+        {
+          "start": 100,
+          "end": 110,
+          "label": "CONTRAINTE",
+          "text": "قبل الجمعة"
+        }
+      ],
+      "mots_en_desaccord": 8,
+      "mots": [
+        {
+          "mot": "اللوط",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "الماكينة",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        },
+        {
+          "mot": "المرجع",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        },
+        {
+          "mot": "اهتزاز",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "كبير،",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "الكوموند",
+          "a": "O",
+          "b": "PRODUIT"
+        },
+        {
+          "mot": "قبل",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "الجمعة",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_02_p002",
+      "ecriture": "arabe",
+      "text": "الميل متاع الشاف: mourad.benali@plastique-sfax.tn، قاللي الإنتاج تحت 60% والديلي متاع الحريف شركة دلتا في تونس قريب يكون في الخطر.",
+      "seulement_a": [
+        {
+          "start": 57,
+          "end": 72,
+          "label": "INDICATEUR",
+          "text": "الإنتاج تحت 60%"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 57,
+          "end": 64,
+          "label": "PROCESSUS",
+          "text": "الإنتاج"
+        },
+        {
+          "start": 69,
+          "end": 72,
+          "label": "INDICATEUR",
+          "text": "60%"
+        },
+        {
+          "start": 73,
+          "end": 80,
+          "label": "CONTRAINTE",
+          "text": "والديلي"
+        },
+        {
+          "start": 86,
+          "end": 92,
+          "label": "ORG",
+          "text": "الحريف"
+        },
+        {
+          "start": 121,
+          "end": 129,
+          "label": "CONTRAINTE",
+          "text": "في الخطر"
+        }
+      ],
+      "mots_en_desaccord": 6,
+      "mots": [
+        {
+          "mot": "الإنتاج",
+          "a": "INDICATEUR",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "تحت",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "والديلي",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "الحريف",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "في",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "الخطر",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_02_p003",
+      "ecriture": "arabe",
+      "text": "في الأتولييه ZI Poudriere 2، التقني علي الطرابلسي قال الموتور متاع الماكينة عندو حرارة عالية، حاجة زايدة على 85 درجة.",
+      "seulement_a": [
+        {
+          "start": 36,
+          "end": 49,
+          "label": "PERSONNE",
+          "text": "علي الطرابلسي"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 3,
+          "end": 12,
+          "label": "SITE",
+          "text": "الأتولييه"
+        },
+        {
+          "start": 29,
+          "end": 49,
+          "label": "PERSONNE",
+          "text": "التقني علي الطرابلسي"
+        },
+        {
+          "start": 67,
+          "end": 75,
+          "label": "EQUIPEMENT",
+          "text": "الماكينة"
+        }
+      ],
+      "mots_en_desaccord": 3,
+      "mots": [
+        {
+          "mot": "الأتولييه",
+          "a": "O",
+          "b": "SITE"
+        },
+        {
+          "mot": "التقني",
+          "a": "O",
+          "b": "PERSONNE"
+        },
+        {
+          "mot": "الماكينة",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_02_p004",
+      "ecriture": "arabe",
+      "text": "لالّة أمل من الجودة تحب تعرف قدّاش الوقت حطّت في الإنتاج، قاللها الشاف: 4 سوايع والريبو زاد 12%.",
+      "seulement_a": [
+        {
+          "start": 35,
+          "end": 56,
+          "label": "INDICATEUR",
+          "text": "الوقت حطّت في الإنتاج"
+        },
+        {
+          "start": 83,
+          "end": 95,
+          "label": "INDICATEUR",
+          "text": "ريبو زاد 12%"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 13,
+          "end": 19,
+          "label": "PROCESSUS",
+          "text": "الجودة"
+        },
+        {
+          "start": 49,
+          "end": 56,
+          "label": "PROCESSUS",
+          "text": "الإنتاج"
+        },
+        {
+          "start": 65,
+          "end": 70,
+          "label": "PERSONNE",
+          "text": "الشاف"
+        },
+        {
+          "start": 80,
+          "end": 87,
+          "label": "PROCESSUS",
+          "text": "والريبو"
+        },
+        {
+          "start": 92,
+          "end": 95,
+          "label": "INDICATEUR",
+          "text": "12%"
+        }
+      ],
+      "mots_en_desaccord": 8,
+      "mots": [
+        {
+          "mot": "الجودة",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "الوقت",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "حطّت",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "في",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "الإنتاج،",
+          "a": "INDICATEUR",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "الشاف",
+          "a": "O",
+          "b": "PERSONNE"
+        },
+        {
+          "mot": "والريبو",
+          "a": "INDICATEUR",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "زاد",
+          "a": "INDICATEUR",
+          "b": "O"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_03_p000",
+      "ecriture": "arabizi",
+      "text": "Sté Métal Tunis, el fournisseur Sté Acier Nord 3andou prix 2.450 DT/kg, ama 9alli lazem nzidou 8% 3al commande el jeya. Chnowa ra2yek Si Hatem?",
+      "seulement_a": [
+        {
+          "start": 59,
+          "end": 70,
+          "label": "DONNEE_SENSIBLE",
+          "text": "2.450 DT/kg"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 20,
+          "end": 31,
+          "label": "ORG",
+          "text": "fournisseur"
+        },
+        {
+          "start": 59,
+          "end": 70,
+          "label": "INDICATEUR",
+          "text": "2.450 DT/kg"
+        },
+        {
+          "start": 102,
+          "end": 110,
+          "label": "PRODUIT",
+          "text": "commande"
+        }
+      ],
+      "mots_en_desaccord": 6,
+      "mots": [
+        {
+          "mot": "fournisseur",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "2.450",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "DT",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "/",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "kg",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "commande",
+          "a": "O",
+          "b": "PRODUIT"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_03_p001",
+      "ecriture": "arabizi",
+      "text": "n7eb nnegocier m3a Si Hatem mel Sté Acier Nord 3al prix mte3 el lot 450 tonnes, houwa 3ared 2.380 DT/kg w e7na n7ebbou 2.250.",
+      "seulement_a": [
+        {
+          "start": 68,
+          "end": 78,
+          "label": "PRODUIT",
+          "text": "450 tonnes"
+        },
+        {
+          "start": 92,
+          "end": 103,
+          "label": "DONNEE_SENSIBLE",
+          "text": "2.380 DT/kg"
+        },
+        {
+          "start": 119,
+          "end": 124,
+          "label": "DONNEE_SENSIBLE",
+          "text": "2.250"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 6,
+          "end": 14,
+          "label": "PROCESSUS",
+          "text": "negocier"
+        },
+        {
+          "start": 64,
+          "end": 78,
+          "label": "PRODUIT",
+          "text": "lot 450 tonnes"
+        },
+        {
+          "start": 92,
+          "end": 103,
+          "label": "INDICATEUR",
+          "text": "2.380 DT/kg"
+        },
+        {
+          "start": 119,
+          "end": 124,
+          "label": "INDICATEUR",
+          "text": "2.250"
+        }
+      ],
+      "mots_en_desaccord": 7,
+      "mots": [
+        {
+          "mot": "nnegocier",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "lot",
+          "a": "O",
+          "b": "PRODUIT"
+        },
+        {
+          "mot": "2.380",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "DT",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "/",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "kg",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "2.250",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_03_p002",
+      "ecriture": "arabizi",
+      "text": "mail mte3 el fournisseur: hatem.gharbi@acier-nord.tn, 9al el delai 15 joum w el prix yesker 3al 2.500 DT/kg 3al commande 9bal 30/11.",
+      "seulement_a": [
+        {
+          "start": 96,
+          "end": 107,
+          "label": "DONNEE_SENSIBLE",
+          "text": "2.500 DT/kg"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 10,
+          "end": 24,
+          "label": "PERSONNE",
+          "text": "el fournisseur"
+        },
+        {
+          "start": 58,
+          "end": 66,
+          "label": "CONTRAINTE",
+          "text": "el delai"
+        },
+        {
+          "start": 96,
+          "end": 107,
+          "label": "INDICATEUR",
+          "text": "2.500 DT/kg"
+        },
+        {
+          "start": 112,
+          "end": 120,
+          "label": "PRODUIT",
+          "text": "commande"
+        },
+        {
+          "start": 126,
+          "end": 131,
+          "label": "CONTRAINTE",
+          "text": "30/11"
+        }
+      ],
+      "mots_en_desaccord": 12,
+      "mots": [
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "PERSONNE"
+        },
+        {
+          "mot": "fournisseur",
+          "a": "O",
+          "b": "PERSONNE"
+        },
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "delai",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "2.500",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "DT",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "/",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "kg",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "commande",
+          "a": "O",
+          "b": "PRODUIT"
+        },
+        {
+          "mot": "30",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "/",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "11",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_03_p003",
+      "ecriture": "arabizi",
+      "text": "fi ZI Ben Arous, el conteneur mte3 el fer 3andou 450 tonnes, el fournisseur y7eb yzid 8% 3al prix 9dim, 3andna contrainte budget 120k DT.",
+      "seulement_a": [
+        {
+          "start": 49,
+          "end": 59,
+          "label": "PRODUIT",
+          "text": "450 tonnes"
+        },
+        {
+          "start": 111,
+          "end": 136,
+          "label": "CONTRAINTE",
+          "text": "contrainte budget 120k DT"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 20,
+          "end": 41,
+          "label": "EQUIPEMENT",
+          "text": "conteneur mte3 el fer"
+        },
+        {
+          "start": 49,
+          "end": 59,
+          "label": "INDICATEUR",
+          "text": "450 tonnes"
+        },
+        {
+          "start": 61,
+          "end": 75,
+          "label": "ORG",
+          "text": "el fournisseur"
+        },
+        {
+          "start": 93,
+          "end": 102,
+          "label": "INDICATEUR",
+          "text": "prix 9dim"
+        },
+        {
+          "start": 111,
+          "end": 128,
+          "label": "CONTRAINTE",
+          "text": "contrainte budget"
+        },
+        {
+          "start": 129,
+          "end": 136,
+          "label": "INDICATEUR",
+          "text": "120k DT"
+        }
+      ],
+      "mots_en_desaccord": 14,
+      "mots": [
+        {
+          "mot": "conteneur",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        },
+        {
+          "mot": "mte3",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        },
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        },
+        {
+          "mot": "fer",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        },
+        {
+          "mot": "450",
+          "a": "PRODUIT",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "tonnes",
+          "a": "PRODUIT",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "fournisseur",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "prix",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "9",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "dim",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "120",
+          "a": "CONTRAINTE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "k",
+          "a": "CONTRAINTE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "DT",
+          "a": "CONTRAINTE",
+          "b": "INDICATEUR"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_03_p004",
+      "ecriture": "arabizi",
+      "text": "Lella Sonia mel achats 9alet lazem n9assou el prix 3al 2.300 DT/kg, w si non n7awlou 3al fournisseur Sté Metal Sousse fi Sousse.",
+      "seulement_a": [
+        {
+          "start": 55,
+          "end": 66,
+          "label": "DONNEE_SENSIBLE",
+          "text": "2.300 DT/kg"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 16,
+          "end": 22,
+          "label": "PROCESSUS",
+          "text": "achats"
+        },
+        {
+          "start": 46,
+          "end": 50,
+          "label": "INDICATEUR",
+          "text": "prix"
+        },
+        {
+          "start": 55,
+          "end": 66,
+          "label": "INDICATEUR",
+          "text": "2.300 DT/kg"
+        },
+        {
+          "start": 89,
+          "end": 100,
+          "label": "ORG",
+          "text": "fournisseur"
+        }
+      ],
+      "mots_en_desaccord": 7,
+      "mots": [
+        {
+          "mot": "achats",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "prix",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "2.300",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "DT",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "/",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "kg",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "fournisseur",
+          "a": "O",
+          "b": "ORG"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_04_p000",
+      "ecriture": "arabe",
+      "text": "شركة معادن تونس، المورّد شركة فولاذ الشمال عندو بري 2.450 دينار/كغ، أما قاللي لازم نزيدو 8% على الكوموند الجاية. شنوّة رأيك سي حاتم؟",
+      "seulement_a": [
+        {
+          "start": 52,
+          "end": 66,
+          "label": "DONNEE_SENSIBLE",
+          "text": "2.450 دينار/كغ"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 17,
+          "end": 24,
+          "label": "ORG",
+          "text": "المورّد"
+        },
+        {
+          "start": 52,
+          "end": 66,
+          "label": "INDICATEUR",
+          "text": "2.450 دينار/كغ"
+        },
+        {
+          "start": 96,
+          "end": 111,
+          "label": "PRODUIT",
+          "text": "الكوموند الجاية"
+        }
+      ],
+      "mots_en_desaccord": 7,
+      "mots": [
+        {
+          "mot": "المورّد",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "2.450",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "دينار",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "/",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "كغ،",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "الكوموند",
+          "a": "O",
+          "b": "PRODUIT"
+        },
+        {
+          "mot": "الجاية",
+          "a": "O",
+          "b": "PRODUIT"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_04_p001",
+      "ecriture": "arabe",
+      "text": "نحب نتفاوض مع سي حاتم من شركة فولاذ الشمال على بري اللوط 450 طن، هو عارض 2.380 دينار/كغ واحنا نحبّو 2.250.",
+      "seulement_a": [
+        {
+          "start": 57,
+          "end": 63,
+          "label": "PRODUIT",
+          "text": "450 طن"
+        },
+        {
+          "start": 73,
+          "end": 87,
+          "label": "DONNEE_SENSIBLE",
+          "text": "2.380 دينار/كغ"
+        },
+        {
+          "start": 100,
+          "end": 105,
+          "label": "DONNEE_SENSIBLE",
+          "text": "2.250"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 4,
+          "end": 10,
+          "label": "PROCESSUS",
+          "text": "نتفاوض"
+        },
+        {
+          "start": 51,
+          "end": 63,
+          "label": "PRODUIT",
+          "text": "اللوط 450 طن"
+        },
+        {
+          "start": 73,
+          "end": 87,
+          "label": "INDICATEUR",
+          "text": "2.380 دينار/كغ"
+        },
+        {
+          "start": 100,
+          "end": 105,
+          "label": "INDICATEUR",
+          "text": "2.250"
+        }
+      ],
+      "mots_en_desaccord": 7,
+      "mots": [
+        {
+          "mot": "نتفاوض",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "اللوط",
+          "a": "O",
+          "b": "PRODUIT"
+        },
+        {
+          "mot": "2.380",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "دينار",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "/",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "كغ",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "2.250",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_04_p002",
+      "ecriture": "arabe",
+      "text": "الميل متاع المورّد: hatem.gharbi@acier-nord.tn، قال الديلي 15 يوم والبري يسكر على 2.500 دينار/كغ على الكوموند قبل 30/11.",
+      "seulement_a": [
+        {
+          "start": 59,
+          "end": 65,
+          "label": "INDICATEUR",
+          "text": "15 يوم"
+        },
+        {
+          "start": 82,
+          "end": 96,
+          "label": "DONNEE_SENSIBLE",
+          "text": "2.500 دينار/كغ"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 11,
+          "end": 18,
+          "label": "ORG",
+          "text": "المورّد"
+        },
+        {
+          "start": 52,
+          "end": 65,
+          "label": "CONTRAINTE",
+          "text": "الديلي 15 يوم"
+        },
+        {
+          "start": 82,
+          "end": 96,
+          "label": "INDICATEUR",
+          "text": "2.500 دينار/كغ"
+        },
+        {
+          "start": 101,
+          "end": 109,
+          "label": "PRODUIT",
+          "text": "الكوموند"
+        }
+      ],
+      "mots_en_desaccord": 9,
+      "mots": [
+        {
+          "mot": "المورّد",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "الديلي",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "15",
+          "a": "INDICATEUR",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "يوم",
+          "a": "INDICATEUR",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "2.500",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "دينار",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "/",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "كغ",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "الكوموند",
+          "a": "O",
+          "b": "PRODUIT"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_04_p003",
+      "ecriture": "arabe",
+      "text": "في ZI بن عروس، الكونتينر متاع الحديد عندو 450 طن، المورّد يحب يزيد 8% على البري القديم، عندنا قيد ميزانية 120 ألف دينار.",
+      "seulement_a": [
+        {
+          "start": 42,
+          "end": 48,
+          "label": "PRODUIT",
+          "text": "450 طن"
+        },
+        {
+          "start": 94,
+          "end": 119,
+          "label": "CONTRAINTE",
+          "text": "قيد ميزانية 120 ألف دينار"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 15,
+          "end": 36,
+          "label": "EQUIPEMENT",
+          "text": "الكونتينر متاع الحديد"
+        },
+        {
+          "start": 42,
+          "end": 48,
+          "label": "INDICATEUR",
+          "text": "450 طن"
+        },
+        {
+          "start": 50,
+          "end": 57,
+          "label": "ORG",
+          "text": "المورّد"
+        },
+        {
+          "start": 74,
+          "end": 86,
+          "label": "INDICATEUR",
+          "text": "البري القديم"
+        },
+        {
+          "start": 94,
+          "end": 105,
+          "label": "CONTRAINTE",
+          "text": "قيد ميزانية"
+        },
+        {
+          "start": 106,
+          "end": 119,
+          "label": "INDICATEUR",
+          "text": "120 ألف دينار"
+        }
+      ],
+      "mots_en_desaccord": 11,
+      "mots": [
+        {
+          "mot": "الكونتينر",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        },
+        {
+          "mot": "متاع",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        },
+        {
+          "mot": "الحديد",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        },
+        {
+          "mot": "450",
+          "a": "PRODUIT",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "طن،",
+          "a": "PRODUIT",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "المورّد",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "البري",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "القديم،",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "120",
+          "a": "CONTRAINTE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "ألف",
+          "a": "CONTRAINTE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "دينار",
+          "a": "CONTRAINTE",
+          "b": "INDICATEUR"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_04_p004",
+      "ecriture": "arabe",
+      "text": "لالّة سنية من المشتريات قالت لازم ننقصو البري على 2.300 دينار/كغ، وإلا نتحوّلو على المورّد شركة معادن سوسة في سوسة.",
+      "seulement_a": [
+        {
+          "start": 50,
+          "end": 64,
+          "label": "DONNEE_SENSIBLE",
+          "text": "2.300 دينار/كغ"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 14,
+          "end": 23,
+          "label": "PROCESSUS",
+          "text": "المشتريات"
+        },
+        {
+          "start": 40,
+          "end": 45,
+          "label": "INDICATEUR",
+          "text": "البري"
+        },
+        {
+          "start": 50,
+          "end": 64,
+          "label": "INDICATEUR",
+          "text": "2.300 دينار/كغ"
+        },
+        {
+          "start": 67,
+          "end": 78,
+          "label": "PROCESSUS",
+          "text": "إلا نتحوّلو"
+        },
+        {
+          "start": 83,
+          "end": 90,
+          "label": "ORG",
+          "text": "المورّد"
+        }
+      ],
+      "mots_en_desaccord": 9,
+      "mots": [
+        {
+          "mot": "المشتريات",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "البري",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "2.300",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "دينار",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "/",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "كغ،",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "وإلا",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "نتحوّلو",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "المورّد",
+          "a": "O",
+          "b": "ORG"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_05_p000",
+      "ecriture": "arabizi",
+      "text": "Sté Agro Sfax, el client Sté Marché Tunis 9al el livraison mte3 lot L-2024-207 t3atlet 5 joum, w el produit 3andou 3% défaut. 3ayetli 3al 98 765 432.",
+      "seulement_a": [
+        {
+          "start": 68,
+          "end": 78,
+          "label": "DONNEE_SENSIBLE",
+          "text": "L-2024-207"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 49,
+          "end": 58,
+          "label": "PROCESSUS",
+          "text": "livraison"
+        },
+        {
+          "start": 64,
+          "end": 78,
+          "label": "DONNEE_SENSIBLE",
+          "text": "lot L-2024-207"
+        },
+        {
+          "start": 100,
+          "end": 107,
+          "label": "PRODUIT",
+          "text": "produit"
+        }
+      ],
+      "mots_en_desaccord": 3,
+      "mots": [
+        {
+          "mot": "livraison",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "lot",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "produit",
+          "a": "O",
+          "b": "PRODUIT"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_05_p001",
+      "ecriture": "arabizi",
+      "text": "mail mte3 el client: client@marche-tunis.tn, 9al el lot L-2024-207 mte3 el tomate 3andou 12% défaut w y7eb remboursement 4.500 DT.",
+      "seulement_a": [
+        {
+          "start": 56,
+          "end": 66,
+          "label": "DONNEE_SENSIBLE",
+          "text": "L-2024-207"
+        },
+        {
+          "start": 121,
+          "end": 129,
+          "label": "DONNEE_SENSIBLE",
+          "text": "4.500 DT"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 10,
+          "end": 19,
+          "label": "PERSONNE",
+          "text": "el client"
+        },
+        {
+          "start": 52,
+          "end": 66,
+          "label": "DONNEE_SENSIBLE",
+          "text": "lot L-2024-207"
+        },
+        {
+          "start": 107,
+          "end": 120,
+          "label": "PROCESSUS",
+          "text": "remboursement"
+        },
+        {
+          "start": 121,
+          "end": 129,
+          "label": "INDICATEUR",
+          "text": "4.500 DT"
+        }
+      ],
+      "mots_en_desaccord": 6,
+      "mots": [
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "PERSONNE"
+        },
+        {
+          "mot": "client",
+          "a": "O",
+          "b": "PERSONNE"
+        },
+        {
+          "mot": "lot",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "remboursement",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "4.500",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "DT",
+          "a": "DONNEE_SENSIBLE",
+          "b": "INDICATEUR"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_05_p002",
+      "ecriture": "arabizi",
+      "text": "fi ZI Thyna, el camion mte3 el livraison t3attel 3al frontière 3 jours, el client Sté Marché Tunis y7eb y9ass el commande 9al 30% pénalité.",
+      "seulement_a": [
+        {
+          "start": 16,
+          "end": 22,
+          "label": "EQUIPEMENT",
+          "text": "camion"
+        },
+        {
+          "start": 82,
+          "end": 98,
+          "label": "ORG",
+          "text": "Sté Marché Tunis"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 16,
+          "end": 40,
+          "label": "EQUIPEMENT",
+          "text": "camion mte3 el livraison"
+        },
+        {
+          "start": 72,
+          "end": 98,
+          "label": "ORG",
+          "text": "el client Sté Marché Tunis"
+        }
+      ],
+      "mots_en_desaccord": 5,
+      "mots": [
+        {
+          "mot": "mte3",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        },
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        },
+        {
+          "mot": "livraison",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        },
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "client",
+          "a": "O",
+          "b": "ORG"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_05_p003",
+      "ecriture": "arabizi",
+      "text": "Si Nabil mel service client 9al el lot L-2024-207 wasel n9ess 40 carton w el qualité mte3 el produit mahich behia, 3ayet 3al 98 765 432.",
+      "seulement_a": [
+        {
+          "start": 39,
+          "end": 49,
+          "label": "DONNEE_SENSIBLE",
+          "text": "L-2024-207"
+        },
+        {
+          "start": 62,
+          "end": 71,
+          "label": "INDICATEUR",
+          "text": "40 carton"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 13,
+          "end": 27,
+          "label": "ORG",
+          "text": "service client"
+        },
+        {
+          "start": 35,
+          "end": 49,
+          "label": "DONNEE_SENSIBLE",
+          "text": "lot L-2024-207"
+        },
+        {
+          "start": 56,
+          "end": 71,
+          "label": "INDICATEUR",
+          "text": "n9ess 40 carton"
+        },
+        {
+          "start": 77,
+          "end": 113,
+          "label": "INDICATEUR",
+          "text": "qualité mte3 el produit mahich behia"
+        }
+      ],
+      "mots_en_desaccord": 10,
+      "mots": [
+        {
+          "mot": "service",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "client",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "lot",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "n9ess",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "qualité",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "mte3",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "produit",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "mahich",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "behia",
+          "a": "O",
+          "b": "INDICATEUR"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_05_p004",
+      "ecriture": "arabizi",
+      "text": "Lella Rim 9alet el client Sté Marché Tunis 3andou contrat C-2024-88, w el retard 5 joum 3al delai, lazem n3tiw remise 5% walla nkhesrou el client.",
+      "seulement_a": [
+        {
+          "start": 26,
+          "end": 42,
+          "label": "ORG",
+          "text": "Sté Marché Tunis"
+        },
+        {
+          "start": 58,
+          "end": 67,
+          "label": "DONNEE_SENSIBLE",
+          "text": "C-2024-88"
+        },
+        {
+          "start": 81,
+          "end": 87,
+          "label": "INDICATEUR",
+          "text": "5 joum"
+        },
+        {
+          "start": 118,
+          "end": 120,
+          "label": "INDICATEUR",
+          "text": "5%"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 19,
+          "end": 42,
+          "label": "ORG",
+          "text": "client Sté Marché Tunis"
+        },
+        {
+          "start": 50,
+          "end": 67,
+          "label": "DONNEE_SENSIBLE",
+          "text": "contrat C-2024-88"
+        },
+        {
+          "start": 74,
+          "end": 87,
+          "label": "INDICATEUR",
+          "text": "retard 5 joum"
+        },
+        {
+          "start": 88,
+          "end": 97,
+          "label": "CONTRAINTE",
+          "text": "3al delai"
+        },
+        {
+          "start": 111,
+          "end": 120,
+          "label": "CONTRAINTE",
+          "text": "remise 5%"
+        },
+        {
+          "start": 127,
+          "end": 145,
+          "label": "CONTRAINTE",
+          "text": "nkhesrou el client"
+        }
+      ],
+      "mots_en_desaccord": 11,
+      "mots": [
+        {
+          "mot": "client",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "contrat",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "retard",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "3",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "al",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "delai",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "remise",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "5%",
+          "a": "INDICATEUR",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "nkhesrou",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "client",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_06_p000",
+      "ecriture": "arabe",
+      "text": "شركة أغرو صفاقس، الحريف شركة سوق تونس قال الديليفري متاع اللوط L-2024-207 تعطّل 5 أيام، والمنتوج عندو 3% عيب. عيّطلي على 98 765 432.",
+      "seulement_a": [
+        {
+          "start": 24,
+          "end": 37,
+          "label": "ORG",
+          "text": "شركة سوق تونس"
+        },
+        {
+          "start": 63,
+          "end": 73,
+          "label": "DONNEE_SENSIBLE",
+          "text": "L-2024-207"
+        },
+        {
+          "start": 80,
+          "end": 86,
+          "label": "INDICATEUR",
+          "text": "5 أيام"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 42,
+          "end": 51,
+          "label": "PROCESSUS",
+          "text": "الديليفري"
+        },
+        {
+          "start": 57,
+          "end": 73,
+          "label": "DONNEE_SENSIBLE",
+          "text": "اللوط L-2024-207"
+        },
+        {
+          "start": 74,
+          "end": 86,
+          "label": "INDICATEUR",
+          "text": "تعطّل 5 أيام"
+        },
+        {
+          "start": 88,
+          "end": 96,
+          "label": "PRODUIT",
+          "text": "والمنتوج"
+        }
+      ],
+      "mots_en_desaccord": 7,
+      "mots": [
+        {
+          "mot": "شركة",
+          "a": "ORG",
+          "b": "O"
+        },
+        {
+          "mot": "سوق",
+          "a": "ORG",
+          "b": "O"
+        },
+        {
+          "mot": "تونس",
+          "a": "ORG",
+          "b": "O"
+        },
+        {
+          "mot": "الديليفري",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "اللوط",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "تعطّل",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "والمنتوج",
+          "a": "O",
+          "b": "PRODUIT"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_06_p001",
+      "ecriture": "arabe",
+      "text": "الميل متاع الحريف: client@marche-tunis.tn، قال اللوط L-2024-207 متاع الطماطم عندو 12% عيب ويحب تعويض 4.500 دينار.",
+      "seulement_a": [
+        {
+          "start": 53,
+          "end": 63,
+          "label": "DONNEE_SENSIBLE",
+          "text": "L-2024-207"
+        },
+        {
+          "start": 101,
+          "end": 112,
+          "label": "DONNEE_SENSIBLE",
+          "text": "4.500 دينار"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 11,
+          "end": 17,
+          "label": "ORG",
+          "text": "الحريف"
+        },
+        {
+          "start": 47,
+          "end": 63,
+          "label": "DONNEE_SENSIBLE",
+          "text": "اللوط L-2024-207"
+        },
+        {
+          "start": 95,
+          "end": 112,
+          "label": "CONTRAINTE",
+          "text": "تعويض 4.500 دينار"
+        }
+      ],
+      "mots_en_desaccord": 5,
+      "mots": [
+        {
+          "mot": "الحريف",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "اللوط",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "تعويض",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "4.500",
+          "a": "DONNEE_SENSIBLE",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "دينار",
+          "a": "DONNEE_SENSIBLE",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_06_p002",
+      "ecriture": "arabe",
+      "text": "في ZI ثينة، الكاميون متاع الديليفري تعطّل على الحدود 3 أيام، الحريف شركة سوق تونس يحب ينقص الكوموند قال 30% خطية.",
+      "seulement_a": [
+        {
+          "start": 14,
+          "end": 20,
+          "label": "EQUIPEMENT",
+          "text": "كاميون"
+        },
+        {
+          "start": 53,
+          "end": 59,
+          "label": "INDICATEUR",
+          "text": "3 أيام"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 12,
+          "end": 35,
+          "label": "EQUIPEMENT",
+          "text": "الكاميون متاع الديليفري"
+        },
+        {
+          "start": 36,
+          "end": 59,
+          "label": "INDICATEUR",
+          "text": "تعطّل على الحدود 3 أيام"
+        },
+        {
+          "start": 86,
+          "end": 99,
+          "label": "PROCESSUS",
+          "text": "ينقص الكوموند"
+        }
+      ],
+      "mots_en_desaccord": 7,
+      "mots": [
+        {
+          "mot": "متاع",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        },
+        {
+          "mot": "الديليفري",
+          "a": "O",
+          "b": "EQUIPEMENT"
+        },
+        {
+          "mot": "تعطّل",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "على",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "الحدود",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "ينقص",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "الكوموند",
+          "a": "O",
+          "b": "PROCESSUS"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_06_p003",
+      "ecriture": "arabe",
+      "text": "سي نبيل من خدمة الحرفاء قال اللوط L-2024-207 وصل ناقص 40 كرتونة والجودة متاع المنتوج ماهيش باهية، عيّط على 98 765 432.",
+      "seulement_a": [
+        {
+          "start": 34,
+          "end": 44,
+          "label": "DONNEE_SENSIBLE",
+          "text": "L-2024-207"
+        },
+        {
+          "start": 54,
+          "end": 63,
+          "label": "INDICATEUR",
+          "text": "40 كرتونة"
+        },
+        {
+          "start": 107,
+          "end": 117,
+          "label": "DONNEE_SENSIBLE",
+          "text": "98 765 432"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 11,
+          "end": 23,
+          "label": "ORG",
+          "text": "خدمة الحرفاء"
+        },
+        {
+          "start": 28,
+          "end": 44,
+          "label": "DONNEE_SENSIBLE",
+          "text": "اللوط L-2024-207"
+        },
+        {
+          "start": 49,
+          "end": 63,
+          "label": "INDICATEUR",
+          "text": "ناقص 40 كرتونة"
+        },
+        {
+          "start": 65,
+          "end": 96,
+          "label": "INDICATEUR",
+          "text": "الجودة متاع المنتوج ماهيش باهية"
+        },
+        {
+          "start": 98,
+          "end": 102,
+          "label": "PROCESSUS",
+          "text": "عيّط"
+        },
+        {
+          "start": 107,
+          "end": 117,
+          "label": "PROCESSUS",
+          "text": "98 765 432"
+        }
+      ],
+      "mots_en_desaccord": 13,
+      "mots": [
+        {
+          "mot": "خدمة",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "الحرفاء",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "اللوط",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "ناقص",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "والجودة",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "متاع",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "المنتوج",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "ماهيش",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "باهية،",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "عيّط",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "98",
+          "a": "DONNEE_SENSIBLE",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "765",
+          "a": "DONNEE_SENSIBLE",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "432",
+          "a": "DONNEE_SENSIBLE",
+          "b": "PROCESSUS"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_06_p004",
+      "ecriture": "arabe",
+      "text": "لالّة ريم قالت الحريف شركة سوق تونس عندو كونترا C-2024-88، والتأخير 5 أيام على الديلي، لازم نعطيو تخفيض 5% وإلا نخسرو الحريف.",
+      "seulement_a": [
+        {
+          "start": 48,
+          "end": 57,
+          "label": "DONNEE_SENSIBLE",
+          "text": "C-2024-88"
+        },
+        {
+          "start": 68,
+          "end": 74,
+          "label": "INDICATEUR",
+          "text": "5 أيام"
+        },
+        {
+          "start": 104,
+          "end": 106,
+          "label": "INDICATEUR",
+          "text": "5%"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 41,
+          "end": 57,
+          "label": "DONNEE_SENSIBLE",
+          "text": "كونترا C-2024-88"
+        },
+        {
+          "start": 60,
+          "end": 74,
+          "label": "INDICATEUR",
+          "text": "التأخير 5 أيام"
+        },
+        {
+          "start": 79,
+          "end": 85,
+          "label": "CONTRAINTE",
+          "text": "الديلي"
+        },
+        {
+          "start": 98,
+          "end": 106,
+          "label": "CONTRAINTE",
+          "text": "تخفيض 5%"
+        },
+        {
+          "start": 112,
+          "end": 124,
+          "label": "CONTRAINTE",
+          "text": "نخسرو الحريف"
+        }
+      ],
+      "mots_en_desaccord": 7,
+      "mots": [
+        {
+          "mot": "كونترا",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "والتأخير",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "الديلي،",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "تخفيض",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "5%",
+          "a": "INDICATEUR",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "نخسرو",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "الحريف",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_07_p000",
+      "ecriture": "arabizi",
+      "text": "compte rendu réunion qualité mte3 Sté Textile Monastir, el taux de rebut wasel 7.2% fi chhar novembre, w el audit ISO 9001 mazel 3andna 3 non-conformités.",
+      "seulement_a": [],
+      "seulement_b": [
+        {
+          "start": 13,
+          "end": 28,
+          "label": "PROCESSUS",
+          "text": "réunion qualité"
+        },
+        {
+          "start": 87,
+          "end": 101,
+          "label": "CONTRAINTE",
+          "text": "chhar novembre"
+        }
+      ],
+      "mots_en_desaccord": 4,
+      "mots": [
+        {
+          "mot": "réunion",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "qualité",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "chhar",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "novembre",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_07_p001",
+      "ecriture": "arabizi",
+      "text": "fi ZI Ksar Hellal, Si Karim 9al el machine te3 el tissage 3andha 12% rebut 3al lot T-2024-55, lazem plan d'action 9bal 15/12.",
+      "seulement_a": [
+        {
+          "start": 83,
+          "end": 92,
+          "label": "DONNEE_SENSIBLE",
+          "text": "T-2024-55"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 79,
+          "end": 92,
+          "label": "DONNEE_SENSIBLE",
+          "text": "lot T-2024-55"
+        },
+        {
+          "start": 114,
+          "end": 124,
+          "label": "CONTRAINTE",
+          "text": "9bal 15/12"
+        }
+      ],
+      "mots_en_desaccord": 6,
+      "mots": [
+        {
+          "mot": "lot",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "9",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "bal",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "15",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "/",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "12",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_07_p002",
+      "ecriture": "arabizi",
+      "text": "mail mte3 Lella Ines: ines.bouaziz@textile-monastir.tn, 9alet el audit ISO interne 3andou 3 non-conformités, w el taux de rebut 7.2% 3ali 3al objectif 5%.",
+      "seulement_a": [
+        {
+          "start": 151,
+          "end": 153,
+          "label": "CONTRAINTE",
+          "text": "5%"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 142,
+          "end": 153,
+          "label": "CONTRAINTE",
+          "text": "objectif 5%"
+        }
+      ],
+      "mots_en_desaccord": 1,
+      "mots": [
+        {
+          "mot": "objectif",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_07_p003",
+      "ecriture": "arabizi",
+      "text": "el réunion mte3 qualité 9al el rebut wasel 7.2% w el production 3andha 8500 pièce/jour, lazem n9assou el rebut l 5% 9bal el audit 20/12.",
+      "seulement_a": [
+        {
+          "start": 31,
+          "end": 47,
+          "label": "INDICATEUR",
+          "text": "rebut wasel 7.2%"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 3,
+          "end": 23,
+          "label": "PROCESSUS",
+          "text": "réunion mte3 qualité"
+        },
+        {
+          "start": 43,
+          "end": 47,
+          "label": "INDICATEUR",
+          "text": "7.2%"
+        },
+        {
+          "start": 124,
+          "end": 135,
+          "label": "CONTRAINTE",
+          "text": "audit 20/12"
+        }
+      ],
+      "mots_en_desaccord": 9,
+      "mots": [
+        {
+          "mot": "réunion",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "mte3",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "qualité",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "rebut",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "wasel",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "audit",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "20",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "/",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "12",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_07_p004",
+      "ecriture": "arabizi",
+      "text": "Si Karim 9al el machine te3 el couture 3andha s5ana 95 degrés w el rebut zed 2%, lazem maintenance 9bal el audit ISO fi Sté Textile Monastir.",
+      "seulement_a": [
+        {
+          "start": 46,
+          "end": 61,
+          "label": "INDICATEUR",
+          "text": "s5ana 95 degrés"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 52,
+          "end": 61,
+          "label": "INDICATEUR",
+          "text": "95 degrés"
+        },
+        {
+          "start": 87,
+          "end": 98,
+          "label": "PROCESSUS",
+          "text": "maintenance"
+        },
+        {
+          "start": 107,
+          "end": 116,
+          "label": "CONTRAINTE",
+          "text": "audit ISO"
+        }
+      ],
+      "mots_en_desaccord": 4,
+      "mots": [
+        {
+          "mot": "s5ana",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "maintenance",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "audit",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "ISO",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_08_p000",
+      "ecriture": "arabe",
+      "text": "تقرير اجتماع الجودة متاع شركة نسيج المنستير، نسبة الريبو وصلت 7.2% في شهر نوفمبر، والأوديت ISO 9001 مازل عندنا 3 عدم مطابقة.",
+      "seulement_a": [
+        {
+          "start": 45,
+          "end": 66,
+          "label": "INDICATEUR",
+          "text": "نسبة الريبو وصلت 7.2%"
+        },
+        {
+          "start": 91,
+          "end": 99,
+          "label": "PROCESSUS",
+          "text": "ISO 9001"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 6,
+          "end": 19,
+          "label": "PROCESSUS",
+          "text": "اجتماع الجودة"
+        },
+        {
+          "start": 62,
+          "end": 66,
+          "label": "INDICATEUR",
+          "text": "7.2%"
+        },
+        {
+          "start": 70,
+          "end": 80,
+          "label": "CONTRAINTE",
+          "text": "شهر نوفمبر"
+        },
+        {
+          "start": 83,
+          "end": 99,
+          "label": "PROCESSUS",
+          "text": "الأوديت ISO 9001"
+        }
+      ],
+      "mots_en_desaccord": 8,
+      "mots": [
+        {
+          "mot": "اجتماع",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "الجودة",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "نسبة",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "الريبو",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "وصلت",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "شهر",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "نوفمبر،",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "والأوديت",
+          "a": "O",
+          "b": "PROCESSUS"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_08_p001",
+      "ecriture": "arabe",
+      "text": "في ZI قصر هلال، سي كريم قال الماكينة متاع النسيج فيها 12% ريبو على اللوط T-2024-55، لازم خطة عمل قبل 15/12.",
+      "seulement_a": [
+        {
+          "start": 16,
+          "end": 23,
+          "label": "PERSONNE",
+          "text": "سي كريم"
+        },
+        {
+          "start": 28,
+          "end": 48,
+          "label": "EQUIPEMENT",
+          "text": "الماكينة متاع النسيج"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 19,
+          "end": 23,
+          "label": "PERSONNE",
+          "text": "كريم"
+        },
+        {
+          "start": 42,
+          "end": 48,
+          "label": "EQUIPEMENT",
+          "text": "النسيج"
+        },
+        {
+          "start": 101,
+          "end": 106,
+          "label": "CONTRAINTE",
+          "text": "15/12"
+        }
+      ],
+      "mots_en_desaccord": 6,
+      "mots": [
+        {
+          "mot": "سي",
+          "a": "PERSONNE",
+          "b": "O"
+        },
+        {
+          "mot": "الماكينة",
+          "a": "EQUIPEMENT",
+          "b": "O"
+        },
+        {
+          "mot": "متاع",
+          "a": "EQUIPEMENT",
+          "b": "O"
+        },
+        {
+          "mot": "15",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "/",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "12",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_08_p002",
+      "ecriture": "arabe",
+      "text": "الميل متاع لالّة إيناس: ines.bouaziz@textile-monastir.tn، قالت الأوديت ISO الداخلي عندو 3 عدم مطابقة، ونسبة الريبو 7.2% عالية على الهدف 5%.",
+      "seulement_a": [
+        {
+          "start": 11,
+          "end": 22,
+          "label": "PERSONNE",
+          "text": "لالّة إيناس"
+        },
+        {
+          "start": 103,
+          "end": 119,
+          "label": "INDICATEUR",
+          "text": "نسبة الريبو 7.2%"
+        },
+        {
+          "start": 136,
+          "end": 138,
+          "label": "CONTRAINTE",
+          "text": "5%"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 17,
+          "end": 22,
+          "label": "PERSONNE",
+          "text": "إيناس"
+        },
+        {
+          "start": 115,
+          "end": 119,
+          "label": "INDICATEUR",
+          "text": "7.2%"
+        },
+        {
+          "start": 130,
+          "end": 138,
+          "label": "CONTRAINTE",
+          "text": "الهدف 5%"
+        }
+      ],
+      "mots_en_desaccord": 4,
+      "mots": [
+        {
+          "mot": "لالّة",
+          "a": "PERSONNE",
+          "b": "O"
+        },
+        {
+          "mot": "ونسبة",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "الريبو",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "الهدف",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_08_p003",
+      "ecriture": "arabe",
+      "text": "الاجتماع متاع الجودة قال الريبو وصل 7.2% والإنتاج عندو 8500 قطعة/يوم، لازم ننقصو الريبو ل 5% قبل الأوديت 20/12.",
+      "seulement_a": [
+        {
+          "start": 25,
+          "end": 40,
+          "label": "INDICATEUR",
+          "text": "الريبو وصل 7.2%"
+        },
+        {
+          "start": 42,
+          "end": 68,
+          "label": "INDICATEUR",
+          "text": "الإنتاج عندو 8500 قطعة/يوم"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 14,
+          "end": 20,
+          "label": "PROCESSUS",
+          "text": "الجودة"
+        },
+        {
+          "start": 36,
+          "end": 40,
+          "label": "INDICATEUR",
+          "text": "7.2%"
+        },
+        {
+          "start": 55,
+          "end": 68,
+          "label": "INDICATEUR",
+          "text": "8500 قطعة/يوم"
+        },
+        {
+          "start": 105,
+          "end": 110,
+          "label": "CONTRAINTE",
+          "text": "20/12"
+        }
+      ],
+      "mots_en_desaccord": 8,
+      "mots": [
+        {
+          "mot": "الجودة",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "الريبو",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "وصل",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "والإنتاج",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "عندو",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "20",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "/",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "12",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_08_p004",
+      "ecriture": "arabe",
+      "text": "سي كريم قال الماكينة متاع الخياطة عندها حرارة 95 درجة والريبو زاد 2%، لازم صيانة قبل الأوديت ISO في شركة نسيج المنستير.",
+      "seulement_a": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "PERSONNE",
+          "text": "سي كريم"
+        },
+        {
+          "start": 40,
+          "end": 53,
+          "label": "INDICATEUR",
+          "text": "حرارة 95 درجة"
+        },
+        {
+          "start": 57,
+          "end": 68,
+          "label": "INDICATEUR",
+          "text": "ريبو زاد 2%"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 3,
+          "end": 7,
+          "label": "PERSONNE",
+          "text": "كريم"
+        },
+        {
+          "start": 46,
+          "end": 53,
+          "label": "INDICATEUR",
+          "text": "95 درجة"
+        },
+        {
+          "start": 66,
+          "end": 68,
+          "label": "INDICATEUR",
+          "text": "2%"
+        },
+        {
+          "start": 75,
+          "end": 80,
+          "label": "PROCESSUS",
+          "text": "صيانة"
+        },
+        {
+          "start": 85,
+          "end": 96,
+          "label": "CONTRAINTE",
+          "text": "الأوديت ISO"
+        }
+      ],
+      "mots_en_desaccord": 7,
+      "mots": [
+        {
+          "mot": "سي",
+          "a": "PERSONNE",
+          "b": "O"
+        },
+        {
+          "mot": "حرارة",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "والريبو",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "زاد",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "صيانة",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "الأوديت",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "ISO",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_09_p000",
+      "ecriture": "arabizi",
+      "text": "Sté Mécanique Sousse, el taux d'absentéisme wasel 11% fi chhar novembre, w el heures sup zedou 320 sa3a 3al atelier.",
+      "seulement_a": [
+        {
+          "start": 0,
+          "end": 20,
+          "label": "ORG",
+          "text": "Sté Mécanique Sousse"
+        },
+        {
+          "start": 25,
+          "end": 53,
+          "label": "INDICATEUR",
+          "text": "taux d'absentéisme wasel 11%"
+        },
+        {
+          "start": 78,
+          "end": 103,
+          "label": "INDICATEUR",
+          "text": "heures sup zedou 320 sa3a"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 4,
+          "end": 20,
+          "label": "ORG",
+          "text": "Mécanique Sousse"
+        },
+        {
+          "start": 50,
+          "end": 53,
+          "label": "INDICATEUR",
+          "text": "11%"
+        },
+        {
+          "start": 95,
+          "end": 103,
+          "label": "INDICATEUR",
+          "text": "320 sa3a"
+        },
+        {
+          "start": 108,
+          "end": 115,
+          "label": "SITE",
+          "text": "atelier"
+        }
+      ],
+      "mots_en_desaccord": 8,
+      "mots": [
+        {
+          "mot": "Sté",
+          "a": "ORG",
+          "b": "O"
+        },
+        {
+          "mot": "taux",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "d'absentéisme",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "wasel",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "heures",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "sup",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "zedou",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "atelier",
+          "a": "O",
+          "b": "SITE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_09_p001",
+      "ecriture": "arabizi",
+      "text": "Si Fethi mel RH 9al el matricule 4471 3andou 8 jours absence fi chhar, w lazem entretien 9bal 10/12.",
+      "seulement_a": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "PERSONNE",
+          "text": "Si Fethi"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 3,
+          "end": 8,
+          "label": "PERSONNE",
+          "text": "Fethi"
+        },
+        {
+          "start": 13,
+          "end": 15,
+          "label": "ORG",
+          "text": "RH"
+        },
+        {
+          "start": 79,
+          "end": 88,
+          "label": "PROCESSUS",
+          "text": "entretien"
+        },
+        {
+          "start": 94,
+          "end": 99,
+          "label": "CONTRAINTE",
+          "text": "10/12"
+        }
+      ],
+      "mots_en_desaccord": 6,
+      "mots": [
+        {
+          "mot": "Si",
+          "a": "PERSONNE",
+          "b": "O"
+        },
+        {
+          "mot": "RH",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "entretien",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "10",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "/",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "12",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_09_p002",
+      "ecriture": "arabizi",
+      "text": "mail mte3 Lella Amel: amel.rh@mecanique-sousse.tn, 9alet el heures sup 320 sa3a fi novembre, w el budget 12.000 DT, lazem n9assou 15%.",
+      "seulement_a": [
+        {
+          "start": 60,
+          "end": 79,
+          "label": "INDICATEUR",
+          "text": "heures sup 320 sa3a"
+        },
+        {
+          "start": 98,
+          "end": 114,
+          "label": "CONTRAINTE",
+          "text": "budget 12.000 DT"
+        },
+        {
+          "start": 130,
+          "end": 133,
+          "label": "INDICATEUR",
+          "text": "15%"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 71,
+          "end": 79,
+          "label": "INDICATEUR",
+          "text": "320 sa3a"
+        },
+        {
+          "start": 105,
+          "end": 114,
+          "label": "INDICATEUR",
+          "text": "12.000 DT"
+        },
+        {
+          "start": 130,
+          "end": 133,
+          "label": "CONTRAINTE",
+          "text": "15%"
+        }
+      ],
+      "mots_en_desaccord": 6,
+      "mots": [
+        {
+          "mot": "heures",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "sup",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "budget",
+          "a": "CONTRAINTE",
+          "b": "O"
+        },
+        {
+          "mot": "12.000",
+          "a": "CONTRAINTE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "DT",
+          "a": "CONTRAINTE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "15%",
+          "a": "INDICATEUR",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_09_p003",
+      "ecriture": "arabizi",
+      "text": "fi ZI Sidi Abdelhamid, el atelier 3andou 45 3amel, 5 menhom absent 3 jours, el taux 11% 3ali 3al objectif 6%.",
+      "seulement_a": [
+        {
+          "start": 41,
+          "end": 49,
+          "label": "INDICATEUR",
+          "text": "45 3amel"
+        },
+        {
+          "start": 79,
+          "end": 87,
+          "label": "INDICATEUR",
+          "text": "taux 11%"
+        },
+        {
+          "start": 106,
+          "end": 108,
+          "label": "CONTRAINTE",
+          "text": "6%"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 26,
+          "end": 33,
+          "label": "SITE",
+          "text": "atelier"
+        },
+        {
+          "start": 34,
+          "end": 49,
+          "label": "INDICATEUR",
+          "text": "3andou 45 3amel"
+        },
+        {
+          "start": 84,
+          "end": 87,
+          "label": "INDICATEUR",
+          "text": "11%"
+        },
+        {
+          "start": 97,
+          "end": 108,
+          "label": "CONTRAINTE",
+          "text": "objectif 6%"
+        }
+      ],
+      "mots_en_desaccord": 5,
+      "mots": [
+        {
+          "mot": "atelier",
+          "a": "O",
+          "b": "SITE"
+        },
+        {
+          "mot": "3",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "andou",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "taux",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "objectif",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_09_p004",
+      "ecriture": "arabizi",
+      "text": "Si Fethi 9al el contrat C-2024-31 mte3 3amel fil atelier y7eb yzid heures sup, ama el budget mahouch kif kif, lazem décision 9bal el jom3a.",
+      "seulement_a": [
+        {
+          "start": 0,
+          "end": 8,
+          "label": "PERSONNE",
+          "text": "Si Fethi"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 3,
+          "end": 8,
+          "label": "PERSONNE",
+          "text": "Fethi"
+        },
+        {
+          "start": 49,
+          "end": 56,
+          "label": "SITE",
+          "text": "atelier"
+        },
+        {
+          "start": 67,
+          "end": 77,
+          "label": "PROCESSUS",
+          "text": "heures sup"
+        },
+        {
+          "start": 83,
+          "end": 108,
+          "label": "CONTRAINTE",
+          "text": "el budget mahouch kif kif"
+        },
+        {
+          "start": 130,
+          "end": 138,
+          "label": "CONTRAINTE",
+          "text": "el jom3a"
+        }
+      ],
+      "mots_en_desaccord": 11,
+      "mots": [
+        {
+          "mot": "Si",
+          "a": "PERSONNE",
+          "b": "O"
+        },
+        {
+          "mot": "atelier",
+          "a": "O",
+          "b": "SITE"
+        },
+        {
+          "mot": "heures",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "sup",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "budget",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "mahouch",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "kif",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "kif",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "jom3a",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_10_p000",
+      "ecriture": "arabe",
+      "text": "شركة ميكانيك سوسة، نسبة الغياب وصلت 11% في شهر نوفمبر، والساعات الإضافية زادو 320 ساعة على الأتولييه.",
+      "seulement_a": [
+        {
+          "start": 19,
+          "end": 39,
+          "label": "INDICATEUR",
+          "text": "نسبة الغياب وصلت 11%"
+        },
+        {
+          "start": 58,
+          "end": 86,
+          "label": "INDICATEUR",
+          "text": "ساعات الإضافية زادو 320 ساعة"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 36,
+          "end": 39,
+          "label": "INDICATEUR",
+          "text": "11%"
+        },
+        {
+          "start": 78,
+          "end": 86,
+          "label": "INDICATEUR",
+          "text": "320 ساعة"
+        },
+        {
+          "start": 91,
+          "end": 100,
+          "label": "SITE",
+          "text": "الأتولييه"
+        }
+      ],
+      "mots_en_desaccord": 7,
+      "mots": [
+        {
+          "mot": "نسبة",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "الغياب",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "وصلت",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "والساعات",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "الإضافية",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "زادو",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "الأتولييه",
+          "a": "O",
+          "b": "SITE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_10_p001",
+      "ecriture": "arabe",
+      "text": "سي فتحي من الموارد البشرية قال الماتريكول 4471 عندو 8 أيام غياب في الشهر، ولازم مقابلة قبل 10/12.",
+      "seulement_a": [
+        {
+          "start": 0,
+          "end": 7,
+          "label": "PERSONNE",
+          "text": "سي فتحي"
+        },
+        {
+          "start": 42,
+          "end": 46,
+          "label": "DONNEE_SENSIBLE",
+          "text": "4471"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 3,
+          "end": 7,
+          "label": "PERSONNE",
+          "text": "فتحي"
+        },
+        {
+          "start": 11,
+          "end": 26,
+          "label": "ORG",
+          "text": "الموارد البشرية"
+        },
+        {
+          "start": 31,
+          "end": 46,
+          "label": "DONNEE_SENSIBLE",
+          "text": "الماتريكول 4471"
+        },
+        {
+          "start": 80,
+          "end": 86,
+          "label": "PROCESSUS",
+          "text": "مقابلة"
+        },
+        {
+          "start": 91,
+          "end": 96,
+          "label": "CONTRAINTE",
+          "text": "10/12"
+        }
+      ],
+      "mots_en_desaccord": 8,
+      "mots": [
+        {
+          "mot": "سي",
+          "a": "PERSONNE",
+          "b": "O"
+        },
+        {
+          "mot": "الموارد",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "البشرية",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "الماتريكول",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "مقابلة",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "10",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "/",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "12",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_10_p002",
+      "ecriture": "arabe",
+      "text": "الميل متاع لالّة أمل: amel.rh@mecanique-sousse.tn، قالت الساعات الإضافية 320 ساعة في نوفمبر، والميزانية 12.000 دينار، لازم ننقصو 15%.",
+      "seulement_a": [
+        {
+          "start": 11,
+          "end": 20,
+          "label": "PERSONNE",
+          "text": "لالّة أمل"
+        },
+        {
+          "start": 58,
+          "end": 81,
+          "label": "INDICATEUR",
+          "text": "ساعات الإضافية 320 ساعة"
+        },
+        {
+          "start": 104,
+          "end": 116,
+          "label": "CONTRAINTE",
+          "text": "12.000 دينار"
+        },
+        {
+          "start": 129,
+          "end": 132,
+          "label": "INDICATEUR",
+          "text": "15%"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 17,
+          "end": 20,
+          "label": "PERSONNE",
+          "text": "أمل"
+        },
+        {
+          "start": 73,
+          "end": 81,
+          "label": "INDICATEUR",
+          "text": "320 ساعة"
+        },
+        {
+          "start": 104,
+          "end": 116,
+          "label": "INDICATEUR",
+          "text": "12.000 دينار"
+        },
+        {
+          "start": 129,
+          "end": 132,
+          "label": "CONTRAINTE",
+          "text": "15%"
+        }
+      ],
+      "mots_en_desaccord": 6,
+      "mots": [
+        {
+          "mot": "لالّة",
+          "a": "PERSONNE",
+          "b": "O"
+        },
+        {
+          "mot": "الساعات",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "الإضافية",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "12.000",
+          "a": "CONTRAINTE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "دينار،",
+          "a": "CONTRAINTE",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "15%",
+          "a": "INDICATEUR",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_10_p003",
+      "ecriture": "arabe",
+      "text": "في ZI سيدي عبد الحميد، الأتولييه عندو 45 عامل، 5 منهم غايبين 3 أيام، النسبة 11% عالية على الهدف 6%.",
+      "seulement_a": [
+        {
+          "start": 47,
+          "end": 67,
+          "label": "INDICATEUR",
+          "text": "5 منهم غايبين 3 أيام"
+        },
+        {
+          "start": 96,
+          "end": 98,
+          "label": "CONTRAINTE",
+          "text": "6%"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 23,
+          "end": 32,
+          "label": "SITE",
+          "text": "الأتولييه"
+        },
+        {
+          "start": 47,
+          "end": 53,
+          "label": "INDICATEUR",
+          "text": "5 منهم"
+        },
+        {
+          "start": 61,
+          "end": 67,
+          "label": "INDICATEUR",
+          "text": "3 أيام"
+        },
+        {
+          "start": 90,
+          "end": 98,
+          "label": "CONTRAINTE",
+          "text": "الهدف 6%"
+        }
+      ],
+      "mots_en_desaccord": 3,
+      "mots": [
+        {
+          "mot": "الأتولييه",
+          "a": "O",
+          "b": "SITE"
+        },
+        {
+          "mot": "غايبين",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "الهدف",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_10_p004",
+      "ecriture": "arabe",
+      "text": "سي فتحي قال الكونترا C-2024-31 متاع عامل في الأتولييه يحب يزيد ساعات إضافية، أما الميزانية ماهيش كيف كيف، لازم قرار قبل الجمعة.",
+      "seulement_a": [
+        {
+          "start": 21,
+          "end": 30,
+          "label": "DONNEE_SENSIBLE",
+          "text": "C-2024-31"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 12,
+          "end": 30,
+          "label": "DONNEE_SENSIBLE",
+          "text": "الكونترا C-2024-31"
+        },
+        {
+          "start": 36,
+          "end": 40,
+          "label": "PERSONNE",
+          "text": "عامل"
+        },
+        {
+          "start": 44,
+          "end": 53,
+          "label": "SITE",
+          "text": "الأتولييه"
+        },
+        {
+          "start": 63,
+          "end": 75,
+          "label": "PROCESSUS",
+          "text": "ساعات إضافية"
+        },
+        {
+          "start": 81,
+          "end": 90,
+          "label": "CONTRAINTE",
+          "text": "الميزانية"
+        },
+        {
+          "start": 111,
+          "end": 115,
+          "label": "PROCESSUS",
+          "text": "قرار"
+        },
+        {
+          "start": 116,
+          "end": 126,
+          "label": "CONTRAINTE",
+          "text": "قبل الجمعة"
+        }
+      ],
+      "mots_en_desaccord": 9,
+      "mots": [
+        {
+          "mot": "الكونترا",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "عامل",
+          "a": "O",
+          "b": "PERSONNE"
+        },
+        {
+          "mot": "الأتولييه",
+          "a": "O",
+          "b": "SITE"
+        },
+        {
+          "mot": "ساعات",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "إضافية،",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "الميزانية",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "قرار",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "قبل",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "الجمعة",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_11_p000",
+      "ecriture": "arabizi",
+      "text": "Sté Chimie Gabes, ana el stagiaire Yassine, 9yest el pH mte3 el produit lot G-2024-19 w l9it 8.4, normalement 7.0-7.5. N3ayet 3al Si Hichem 3al 22 334 455.",
+      "seulement_a": [
+        {
+          "start": 35,
+          "end": 42,
+          "label": "PERSONNE",
+          "text": "Yassine"
+        },
+        {
+          "start": 76,
+          "end": 85,
+          "label": "DONNEE_SENSIBLE",
+          "text": "G-2024-19"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 25,
+          "end": 42,
+          "label": "PERSONNE",
+          "text": "stagiaire Yassine"
+        },
+        {
+          "start": 53,
+          "end": 55,
+          "label": "INDICATEUR",
+          "text": "pH"
+        },
+        {
+          "start": 64,
+          "end": 71,
+          "label": "PRODUIT",
+          "text": "produit"
+        },
+        {
+          "start": 72,
+          "end": 85,
+          "label": "DONNEE_SENSIBLE",
+          "text": "lot G-2024-19"
+        }
+      ],
+      "mots_en_desaccord": 4,
+      "mots": [
+        {
+          "mot": "stagiaire",
+          "a": "O",
+          "b": "PERSONNE"
+        },
+        {
+          "mot": "pH",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "produit",
+          "a": "O",
+          "b": "PRODUIT"
+        },
+        {
+          "mot": "lot",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_11_p001",
+      "ecriture": "arabizi",
+      "text": "mail mte3 Si Hichem: hichem.encadrant@chimie-gabes.tn, el mesure mte3 la viscosité lot G-2024-19 waslet 1200 cP, el spécification 900-1000 cP, lazem contrôle.",
+      "seulement_a": [
+        {
+          "start": 73,
+          "end": 111,
+          "label": "INDICATEUR",
+          "text": "viscosité lot G-2024-19 waslet 1200 cP"
+        },
+        {
+          "start": 130,
+          "end": 141,
+          "label": "CONTRAINTE",
+          "text": "900-1000 cP"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 58,
+          "end": 82,
+          "label": "PROCESSUS",
+          "text": "mesure mte3 la viscosité"
+        },
+        {
+          "start": 83,
+          "end": 96,
+          "label": "DONNEE_SENSIBLE",
+          "text": "lot G-2024-19"
+        },
+        {
+          "start": 104,
+          "end": 111,
+          "label": "INDICATEUR",
+          "text": "1200 cP"
+        },
+        {
+          "start": 116,
+          "end": 141,
+          "label": "CONTRAINTE",
+          "text": "spécification 900-1000 cP"
+        },
+        {
+          "start": 149,
+          "end": 157,
+          "label": "PROCESSUS",
+          "text": "contrôle"
+        }
+      ],
+      "mots_en_desaccord": 9,
+      "mots": [
+        {
+          "mot": "mesure",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "mte3",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "la",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "viscosité",
+          "a": "INDICATEUR",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "lot",
+          "a": "INDICATEUR",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "G-2024-19",
+          "a": "INDICATEUR",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "waslet",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "spécification",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "contrôle",
+          "a": "O",
+          "b": "PROCESSUS"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_11_p002",
+      "ecriture": "arabizi",
+      "text": "fi laboratoire ZI Gabes, el stagiaire Yassine 9al el machine te3 el analyse 3andha erreur 0.3, w el mesure mte3 el densité 1.18 g/cm3.",
+      "seulement_a": [
+        {
+          "start": 115,
+          "end": 133,
+          "label": "INDICATEUR",
+          "text": "densité 1.18 g/cm3"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 3,
+          "end": 14,
+          "label": "SITE",
+          "text": "laboratoire"
+        },
+        {
+          "start": 28,
+          "end": 37,
+          "label": "PERSONNE",
+          "text": "stagiaire"
+        },
+        {
+          "start": 97,
+          "end": 122,
+          "label": "PROCESSUS",
+          "text": "el mesure mte3 el densité"
+        },
+        {
+          "start": 123,
+          "end": 133,
+          "label": "INDICATEUR",
+          "text": "1.18 g/cm3"
+        }
+      ],
+      "mots_en_desaccord": 7,
+      "mots": [
+        {
+          "mot": "laboratoire",
+          "a": "O",
+          "b": "SITE"
+        },
+        {
+          "mot": "stagiaire",
+          "a": "O",
+          "b": "PERSONNE"
+        },
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "mesure",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "mte3",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "densité",
+          "a": "INDICATEUR",
+          "b": "PROCESSUS"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_11_p003",
+      "ecriture": "arabizi",
+      "text": "Si Hichem 9al el rapport mte3 el stagiaire lazem ykoun fih 5 mesures 3al lot G-2024-19, w el valeur mte3 el température 78 degrés 3al réacteur R-2.",
+      "seulement_a": [
+        {
+          "start": 77,
+          "end": 86,
+          "label": "DONNEE_SENSIBLE",
+          "text": "G-2024-19"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 17,
+          "end": 24,
+          "label": "PROCESSUS",
+          "text": "rapport"
+        },
+        {
+          "start": 33,
+          "end": 42,
+          "label": "PERSONNE",
+          "text": "stagiaire"
+        },
+        {
+          "start": 73,
+          "end": 86,
+          "label": "DONNEE_SENSIBLE",
+          "text": "lot G-2024-19"
+        }
+      ],
+      "mots_en_desaccord": 3,
+      "mots": [
+        {
+          "mot": "rapport",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "stagiaire",
+          "a": "O",
+          "b": "PERSONNE"
+        },
+        {
+          "mot": "lot",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_11_p004",
+      "ecriture": "arabizi",
+      "text": "Lella Salma mel labo 9alet el mesure mte3 el pH 8.4 mahich fi spécification, lazem n3awdou el analyse 3al lot G-2024-19 9bal el jom3a.",
+      "seulement_a": [
+        {
+          "start": 45,
+          "end": 51,
+          "label": "INDICATEUR",
+          "text": "pH 8.4"
+        },
+        {
+          "start": 110,
+          "end": 119,
+          "label": "DONNEE_SENSIBLE",
+          "text": "G-2024-19"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 16,
+          "end": 20,
+          "label": "ORG",
+          "text": "labo"
+        },
+        {
+          "start": 30,
+          "end": 47,
+          "label": "PROCESSUS",
+          "text": "mesure mte3 el pH"
+        },
+        {
+          "start": 48,
+          "end": 51,
+          "label": "INDICATEUR",
+          "text": "8.4"
+        },
+        {
+          "start": 62,
+          "end": 75,
+          "label": "CONTRAINTE",
+          "text": "spécification"
+        },
+        {
+          "start": 94,
+          "end": 101,
+          "label": "PROCESSUS",
+          "text": "analyse"
+        },
+        {
+          "start": 106,
+          "end": 119,
+          "label": "DONNEE_SENSIBLE",
+          "text": "lot G-2024-19"
+        },
+        {
+          "start": 120,
+          "end": 133,
+          "label": "CONTRAINTE",
+          "text": "9bal el jom3a"
+        }
+      ],
+      "mots_en_desaccord": 12,
+      "mots": [
+        {
+          "mot": "labo",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "mesure",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "mte3",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "pH",
+          "a": "INDICATEUR",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "spécification",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "analyse",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "lot",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "9",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "bal",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "el",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "jom3a",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_12_p000",
+      "ecriture": "arabe",
+      "text": "شركة كيمياء قابس، أنا المتربّص ياسين، قست الـ pH متاع المنتوج لوط G-2024-19 ولقيت 8.4، عادي 7.0-7.5. نعيّط على سي هشام على 22 334 455.",
+      "seulement_a": [
+        {
+          "start": 31,
+          "end": 36,
+          "label": "PERSONNE",
+          "text": "ياسين"
+        },
+        {
+          "start": 66,
+          "end": 75,
+          "label": "DONNEE_SENSIBLE",
+          "text": "G-2024-19"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 22,
+          "end": 36,
+          "label": "PERSONNE",
+          "text": "المتربّص ياسين"
+        },
+        {
+          "start": 46,
+          "end": 48,
+          "label": "INDICATEUR",
+          "text": "pH"
+        },
+        {
+          "start": 54,
+          "end": 61,
+          "label": "PRODUIT",
+          "text": "المنتوج"
+        },
+        {
+          "start": 62,
+          "end": 75,
+          "label": "DONNEE_SENSIBLE",
+          "text": "لوط G-2024-19"
+        }
+      ],
+      "mots_en_desaccord": 4,
+      "mots": [
+        {
+          "mot": "المتربّص",
+          "a": "O",
+          "b": "PERSONNE"
+        },
+        {
+          "mot": "pH",
+          "a": "O",
+          "b": "INDICATEUR"
+        },
+        {
+          "mot": "المنتوج",
+          "a": "O",
+          "b": "PRODUIT"
+        },
+        {
+          "mot": "لوط",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_12_p001",
+      "ecriture": "arabe",
+      "text": "الميل متاع سي هشام: hichem.encadrant@chimie-gabes.tn، القيس متاع اللزوجة لوط G-2024-19 وصل 1200 cP، المواصفة 900-1000 cP، لازم مراقبة.",
+      "seulement_a": [
+        {
+          "start": 65,
+          "end": 98,
+          "label": "INDICATEUR",
+          "text": "اللزوجة لوط G-2024-19 وصل 1200 cP"
+        },
+        {
+          "start": 109,
+          "end": 120,
+          "label": "CONTRAINTE",
+          "text": "900-1000 cP"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 54,
+          "end": 72,
+          "label": "PROCESSUS",
+          "text": "القيس متاع اللزوجة"
+        },
+        {
+          "start": 73,
+          "end": 86,
+          "label": "DONNEE_SENSIBLE",
+          "text": "لوط G-2024-19"
+        },
+        {
+          "start": 91,
+          "end": 98,
+          "label": "INDICATEUR",
+          "text": "1200 cP"
+        },
+        {
+          "start": 100,
+          "end": 120,
+          "label": "CONTRAINTE",
+          "text": "المواصفة 900-1000 cP"
+        },
+        {
+          "start": 127,
+          "end": 133,
+          "label": "PROCESSUS",
+          "text": "مراقبة"
+        }
+      ],
+      "mots_en_desaccord": 8,
+      "mots": [
+        {
+          "mot": "القيس",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "متاع",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "اللزوجة",
+          "a": "INDICATEUR",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "لوط",
+          "a": "INDICATEUR",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "G-2024-19",
+          "a": "INDICATEUR",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "وصل",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "المواصفة",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "مراقبة",
+          "a": "O",
+          "b": "PROCESSUS"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_12_p002",
+      "ecriture": "arabe",
+      "text": "في مخبر ZI قابس، المتربّص ياسين قال الماكينة متاع التحليل عندها خطأ 0.3، والقيس متاع الكثافة 1.18 g/cm3.",
+      "seulement_a": [
+        {
+          "start": 64,
+          "end": 71,
+          "label": "INDICATEUR",
+          "text": "خطأ 0.3"
+        },
+        {
+          "start": 85,
+          "end": 103,
+          "label": "INDICATEUR",
+          "text": "الكثافة 1.18 g/cm3"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 3,
+          "end": 7,
+          "label": "ORG",
+          "text": "مخبر"
+        },
+        {
+          "start": 17,
+          "end": 25,
+          "label": "PERSONNE",
+          "text": "المتربّص"
+        },
+        {
+          "start": 74,
+          "end": 92,
+          "label": "PROCESSUS",
+          "text": "القيس متاع الكثافة"
+        },
+        {
+          "start": 93,
+          "end": 103,
+          "label": "INDICATEUR",
+          "text": "1.18 g/cm3"
+        }
+      ],
+      "mots_en_desaccord": 7,
+      "mots": [
+        {
+          "mot": "مخبر",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "المتربّص",
+          "a": "O",
+          "b": "PERSONNE"
+        },
+        {
+          "mot": "خطأ",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "0.3",
+          "a": "INDICATEUR",
+          "b": "O"
+        },
+        {
+          "mot": "والقيس",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "متاع",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "الكثافة",
+          "a": "INDICATEUR",
+          "b": "PROCESSUS"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_12_p003",
+      "ecriture": "arabe",
+      "text": "سي هشام قال التقرير متاع المتربّص لازم يكون فيه 5 قياسات على اللوط G-2024-19، والقيمة متاع الحرارة 78 درجة على المفاعل R-2.",
+      "seulement_a": [
+        {
+          "start": 67,
+          "end": 76,
+          "label": "DONNEE_SENSIBLE",
+          "text": "G-2024-19"
+        },
+        {
+          "start": 111,
+          "end": 122,
+          "label": "EQUIPEMENT",
+          "text": "المفاعل R-2"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 12,
+          "end": 19,
+          "label": "PROCESSUS",
+          "text": "التقرير"
+        },
+        {
+          "start": 25,
+          "end": 33,
+          "label": "PERSONNE",
+          "text": "المتربّص"
+        },
+        {
+          "start": 61,
+          "end": 76,
+          "label": "DONNEE_SENSIBLE",
+          "text": "اللوط G-2024-19"
+        },
+        {
+          "start": 119,
+          "end": 122,
+          "label": "EQUIPEMENT",
+          "text": "R-2"
+        }
+      ],
+      "mots_en_desaccord": 4,
+      "mots": [
+        {
+          "mot": "التقرير",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "المتربّص",
+          "a": "O",
+          "b": "PERSONNE"
+        },
+        {
+          "mot": "اللوط",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "المفاعل",
+          "a": "EQUIPEMENT",
+          "b": "O"
+        }
+      ]
+    },
+    {
+      "passage_id": "tun_ali_12_p004",
+      "ecriture": "arabe",
+      "text": "لالّة سلمى من المخبر قالت القيس متاع الـ pH 8.4 ماهيش في المواصفة، لازم نعاودو التحليل على اللوط G-2024-19 قبل الجمعة.",
+      "seulement_a": [
+        {
+          "start": 97,
+          "end": 106,
+          "label": "DONNEE_SENSIBLE",
+          "text": "G-2024-19"
+        }
+      ],
+      "seulement_b": [
+        {
+          "start": 14,
+          "end": 20,
+          "label": "ORG",
+          "text": "المخبر"
+        },
+        {
+          "start": 57,
+          "end": 65,
+          "label": "CONTRAINTE",
+          "text": "المواصفة"
+        },
+        {
+          "start": 79,
+          "end": 86,
+          "label": "PROCESSUS",
+          "text": "التحليل"
+        },
+        {
+          "start": 87,
+          "end": 106,
+          "label": "DONNEE_SENSIBLE",
+          "text": "على اللوط G-2024-19"
+        },
+        {
+          "start": 107,
+          "end": 117,
+          "label": "CONTRAINTE",
+          "text": "قبل الجمعة"
+        }
+      ],
+      "mots_en_desaccord": 7,
+      "mots": [
+        {
+          "mot": "المخبر",
+          "a": "O",
+          "b": "ORG"
+        },
+        {
+          "mot": "المواصفة،",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "التحليل",
+          "a": "O",
+          "b": "PROCESSUS"
+        },
+        {
+          "mot": "على",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "اللوط",
+          "a": "O",
+          "b": "DONNEE_SENSIBLE"
+        },
+        {
+          "mot": "قبل",
+          "a": "O",
+          "b": "CONTRAINTE"
+        },
+        {
+          "mot": "الجمعة",
+          "a": "O",
+          "b": "CONTRAINTE"
+        }
+      ]
+    }
+  ]
+}
