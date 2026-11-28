@@ -146,4 +146,5 @@ Par type : retour à la ligne proche (mail) 1. Par étiquette : PERSONNE 1.
 
 - **(b) `union_fichier` gelé + XLM-R v4 : robustesse du système gelé non mesurée (prédictions XLM-R des jeux perturbés non disponibles au gel).** Recherche faite le 28/11/2026 sur toutes les branches d'`origin` (`reports/predictions/*abreviations*`, `*ocr*`, `*mise_en_page*`) : seules les sorties du LLM du Lot D existent (`reports/predictions/lot_d/robustesse_llm_{abreviations,ocr,mise_en_page}_s42.jsonl`, `origin/lot-d-gold`), aucune prédiction XLM-R. H4 reste non testable.
 - **Partie B (jeu tunisien) : jeu tunisien non terminé au gel du 29/11, mesure ajoutée après le gel.** `data/lotb/tunisien/tunisien.jsonl` est absent de toutes les branches au 28/11/2026 ; aucun chiffre.
+- *Mise à jour après le gel (28/11/2026)* : partie B mesurée, rapport `results/lotb_gold/g6_tunisien.md`. `union_seuil` : fuite 43,6 % [37,3 ; 49,7] (PERSONNE 90 %), arabe 48,6 %, arabizi 38,6 %.
 - Les chiffres de (a) ci-dessus sont inchangés ; le script n'a pas été relancé.

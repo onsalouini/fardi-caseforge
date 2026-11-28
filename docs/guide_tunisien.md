@@ -78,3 +78,16 @@ Note : dans l'exemple 1, « el » reste hors du span (précision 1) ; « el livr
 6. **Conversion** : `python -m scripts.g2_tunisien convertir` contrôle tous les `gold/*.txt` (format, étiquettes de `caseforge.labels`, offsets, doublons avec le train, le dev et entre passages tunisiens) et écrit `data/lotb/tunisien/tunisien.jsonl` (`doc_id` préfixé `tun_`, `passage_id`, `text`, `entities`, `lang`, `ecriture`, `annotateur`).
 
 Double annotation : viser **les 60 passages** ; au minimum 20, répartis sur les trois écritures. Le test gelé n'étant jamais lu, les doublons avec lui ne sont pas contrôlés : rédiger des passages neufs suffit.
+
+## 6. Questions tranchées à l'arbitrage (lot `ali`, 28/11/2026)
+
+**Écart à l'étape 5** : l'arbitrage du lot `ali` a été fait par **Ali seul** (rédacteur et annotateur A), en appliquant le guide v2 ; Boutheina (annotatrice B) n'y a pas participé. Décisions saisies par Claude dans `gold/ali.txt` ; détail par désaccord dans `results/lotb_gold/g2/feuille_arbitrage_tunisien.md` (colonne « décision »).
+
+- **Échéances** (« 9bal el jom3a », « قبل الجمعة », « 9bal 15/12 », « el jom3a ») : **non annotées**, comme les dates seules (le guide v2 ne tranche que les dates, cas 5).
+- **Quantités** (« 450 tonnes », « 450 طن ») : INDICATEUR, sans le mot « lot » / « اللوط » (cas 5).
+- **« lot », « contrat », « matricule »** (« اللوط », « كونترا », « الماتريكول ») : **inclus** dans le span DONNEE_SENSIBLE (exemple « contrat n° 2024-189 » du guide v2) ; une préposition collée ou non (« على ») reste dehors.
+- **Contraintes** : la valeur reste dans la CONTRAINTE ; « remise », « objectif », « spécification » (« تخفيض », « الهدف », « المواصفة ») sont inclus (cas 3, 4, 5) ; « lazem n9assou 15% » / « لازم ننقصو 15% » est une CONTRAINTE.
+- **Délai avec sa valeur** (« delai 15 joum », « الديلي 15 يوم ») : INDICATEUR, pas CONTRAINTE.
+- **Titres de politesse** (« Si », « Lella », « سي », « لالّة ») : inclus dans PERSONNE (précision 2, appliquée).
+- **Services internes** (« RH », « labo », « service client », « الموارد البشرية », « مخبر ») et rôles (« client », « fournisseur », « الحريف », « المورّد ») : non annotés. Exception décidée : « qualité » / « الجودة » dans « mel qualité » / « من الجودة » gardé en INDICATEUR dans les deux écritures.
+- **Mots vagues** (« commande », « الكوموند », « produit ») et **actions** (« negocier », « عيّط », « livraison ») : non annotés.

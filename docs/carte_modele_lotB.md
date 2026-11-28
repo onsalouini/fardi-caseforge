@@ -24,7 +24,7 @@ d'`experiments.md` d'où il vient. Une valeur absente de `reports/` et d'`experi
 | B9 | Interface publique d'anonymisation (Lots D et E) | `caseforge/anonymization/api.py` | `README.md` (section Lot B) |
 | G5 (Gold) | Audit de ré-identification N1–N4 et généralisation ciblée ; re-mesure G5 bis avec le gabarit corrigé du Lot D : aucune variante éligible, `generaliser: false` | `caseforge/anonymization/generalisation_ciblee.py`, `configs/anonymization.yaml`, `scripts/g5_reidentification.py` | `results/lotb_gold/g5_reidentification.md` |
 | G4 (Gold) | Anonymisation `union_fichier` avec XLM-R v4 du Lot C (gel Gold) | `configs/anonymization.yaml`, `scripts/g4_anonymisation_v4.py` | `results/lotb_gold/g4_anonymisation_v4.md` |
-| G6 (Gold) | Robustesse de l'anonymisation sur les jeux perturbés du dev : `union_seuil` mesuré ; système gelé non mesuré (prédictions XLM-R des jeux perturbés non disponibles au gel) ; jeu tunisien non terminé au gel | `scripts/g6_robustesse.py` | `results/lotb_gold/g6_robustesse.md` |
+| G6 (Gold) | Robustesse de l'anonymisation sur les jeux perturbés du dev : `union_seuil` mesuré ; système gelé non mesuré (prédictions XLM-R des jeux perturbés non disponibles au gel) ; jeu tunisien non terminé au gel, mesuré après (fuite `union_seuil` 43,6 %) | `scripts/g6_robustesse.py` | `results/lotb_gold/g6_robustesse.md` |
 | G1, G2, G3, G7 (Gold) | Dev externe et ablation des corpus externes (G1) ; outils du jeu tunisien (G2) ; garde-fou du test gelé sur les chemins construits (G3) ; audit croisé du Lot A Gold et de l'intégration (G7) | `caseforge/eval/externe_dev.py`, `caseforge/eval/tunisien.py`, `tests/test_test_gele.py`, `scripts/audit_lotA_gold.py` | `results/lotb_gold/g1_ablation_externe.md`, `docs/guide_tunisien.md`, `results/lotb_gold/g7_audit_lotA.md` |
 | B12–B16 (Silver) | Anonymisation `union_fichier` (règles ∪ XLM-R du Lot C, bornes DS), généralisation (non retenue), règles du train | `caseforge/anonymization/detect.py`, `generalisation.py`, `configs/anonymization.yaml` | `results/lotb_silver/b12_generalisation.md` à `b16_ablations.md` |
 | B7 | Règles PRODUIT (libellés, nominalisations, verbes) dans B3 : PRODUIT au dev 0,031 → 0,911, micro 0,681 → 0,751 (mode token) ; **optimiste**, le dev a servi à la mise au point, 0,192 sans les éléments vus au dev ; train 0,886 → 0,952 | `caseforge/extraction/rules/produit.py` | `reports/lotb_b7_produit.md` |
@@ -256,7 +256,8 @@ n'existe (évaluation finale unique à faire avec `scripts/final_eval.py`).
   2. **N4** : 21 / 21 documents ré-identifiables par les indicateurs chiffrés, quelle que soit la variante ;
   3. **Studio en `union_seuil`** : un texte libre tapé dans Studio n'a pas de prédictions XLM-R et garde le Bronze
      (fuite 6,6 % au dev, 26,1 % en arabe abrégé) ; le gain du gel Gold ne vaut que pour les documents du dev ;
-  4. **jeu tunisien non terminé au gel du 29/11, mesure ajoutée après le gel** (aucun chiffre de transfert) ;
+  4. **jeu tunisien non terminé au gel du 29/11** ; mesuré après le gel : fuite `union_seuil` 43,6 % [37,3 ; 49,7],
+     PERSONNE 90 % (section G6, partie B) ;
   5. **robustesse du système gelé non mesurée** (prédictions XLM-R des jeux perturbés non disponibles au gel) ;
   6. prédictions XLM-R pour le dev seulement : sans fichier pour le test gelé, `union_fichier` retombe sur `rules` ;
   7. 21 documents au dev (3 `lib_`), corpus simulé, dev réutilisé pour choisir des familles d'erreurs (section
@@ -266,7 +267,8 @@ n'existe (évaluation finale unique à faire avec `scripts/final_eval.py`).
     règles et le balayage, mises au point sur le train (ou une version abrégée du train), jamais sur le dev abrégé, puis
     une seule mesure G6 ;
   - mesurer (b) dès que le Lot C publie les prédictions XLM-R v4 des jeux perturbés (`--predictions`, prêt) ;
-  - mesure du jeu tunisien après le gel (`g2_tunisien verifier`, puis `g6_robustesse tunisien`, ventilée par écriture) ;
+  - jeu tunisien (mesuré après le gel) : noms tunisiens avec titre (« Si », « Lella », « سي », « لالّة ») et numéros de
+    lot dans les règles, mis au point sur un jeu tunisien d'entraînement distinct, jamais sur ces 60 passages ;
   - inférence XLM-R dans Studio, pour que le texte libre profite du gel Gold ;
   - généralisation moins coûteuse pour la fiche (N3), et une protection pour N4.
 
@@ -314,10 +316,17 @@ commit 895e834). Chiffres : `results/lotb_gold/g6_robustesse.md` (et `.json`), `
 - Limites : 21 documents (3 `lib_`), perturbations synthétiques d'un seul générateur (graine 2027), une seule
   exécution (`union_seuil` est déterministe). Pour un texte libre abrégé (formes juridiques arabes) ou scanné, la
   fuite du Bronze peut doubler : **relecture humaine obligatoire**.
-- Partie B (jeu tunisien, ventilée par écriture) : **jeu tunisien non terminé au gel du 29/11, mesure ajoutée après le
-  gel.** Au 28/11/2026, `data/lotb/tunisien/tunisien.jsonl` n'existe sur aucune branche (passages en cours d'écriture
-  par Ali, 2ᵉ annotation à l'aveugle par Boutheina) ; aucun chiffre. Commande prête : `python -m scripts.g2_tunisien verifier`, puis
-  `python -m scripts.g6_robustesse tunisien`.
+- Partie B (jeu tunisien) : **mesurée après le gel du 29/11** (`results/lotb_gold/g6_tunisien.md`). Jeu : 60 passages
+  rédigés par Ali (30 situations × arabizi / arabe, 12 documents), double annotation à l'aveugle Ali / Boutheina
+  (kappa 0,636, sous la cible 0,70 ; étiquettes sensibles 0,77 à 0,86), arbitrage par Ali seul. `union_seuil` :
+  **fuite 43,6 % [37,3 ; 49,7]** (61 / 140), sur-masquage 42,2 %, F1 caractère 0,393, contre 6,6 % au dev propre.
+  PERSONNE 90,0 % (36 / 40 : « Si Mourad », « لالّة أمل »…), DONNEE_SENSIBLE 37,5 % (21 / 56 : numéros de lot et de
+  contrat, prix ; aucun téléphone ni e-mail), SITE 25,0 % (4 / 16, n < 30), ORG 0 / 28 (n < 30). Par écriture :
+  arabe 48,6 % [45,2 ; 53,6], arabizi 38,6 % [30,0 ; 49,4] ; appariement des 70 occurrences jumelles : 10 fuient en
+  arabe seulement contre 3 en arabizi seulement (McNemar exact p ≈ 0,09, non démontré). H1 confirmée, H2 contredite
+  (pas plus de fuite en arabizi), H3 confirmée pour ORG et contredite pour PERSONNE. Système gelé (b) non mesuré
+  (aucune prédiction XLM-R sur `tun_*`). Limites : 12 documents, passages non indépendants, un seul rédacteur.
+  **Sur du tunisien, l'anonymisation du texte libre n'est pas fiable : relecture humaine obligatoire.**
 
 ---
 

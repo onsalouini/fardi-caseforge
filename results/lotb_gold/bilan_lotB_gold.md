@@ -10,7 +10,7 @@ jamais été lu ni évalué. IC 95 % par bootstrap des documents ; 3 graines (13
 | Tâche | Fait | Résultat clé (split) | Rapport | État |
 |---|---|---|---|---|
 | G1 | Dev externe (15 % d'`externe_train`, par document, graine 42) et ablation des corpus externes (XLM-R, 3 graines) | dev externe : F1 0,339 → 0,797, **Δ +0,458 [+0,413 ; +0,503]** ; dev principal : 0,737 → 0,733, **Δ −0,004 [−0,033 ; +0,023]** (aucun effet) | `g1_ablation_externe.md` | ✅ |
-| G2 | Outils du jeu tunisien (format, contrôles, double annotation, kappa, guide) | outils et 41 tests ; **jeu non terminé au gel** | `docs/guide_tunisien.md` | 🟡 |
+| G2 | Outils du jeu tunisien (format, contrôles, double annotation, kappa, guide) | outils et 41 tests ; **jeu non terminé au gel**, complété après (60 passages, kappa 0,636) | `docs/guide_tunisien.md` | 🟡 |
 | G3 | Garde-fou du test gelé étendu aux chemins construits (analyse `ast`) | 0 accès dans le code du Lot B ; 9 accès signalés au Lot C | `tests/test_test_gele.py` | ✅ |
 | G4 | Anonymisation `union_fichier` avec XLM-R v4 (règle écrite avant la mesure) | fuite **2,5 → 1,3 ± 0,2 %** (s42 [0,0 ; 3,0]), sur-masquage 9,4 → **9,2 ± 0,9 %** (dev) ; gel Gold | `g4_anonymisation_v4.md` | ✅ |
 | G5, G5 bis | Ré-identification N1–N4 et généralisation ciblée | base N3 **21 / 21** ; meilleure variante N3 12,7 % mais perte de fiche **3,7 pt > 3** → `generaliser: false` (dev) | `g5_reidentification.md` | ❌ négatif |
@@ -38,7 +38,7 @@ Système : `union_fichier` (règles ∪ XLM-R v4 s42), `fusion_fichier: bornes_d
 
 | Prévu | Au gel du 29/11 | Raison |
 |---|---|---|
-| Transfert vers le tunisien, avec IC 95 % | **jeu tunisien non terminé au gel du 29/11, mesure ajoutée après le gel** | 60 passages en cours d'écriture (Ali) ; 2ᵉ annotation à l'aveugle par Boutheina |
+| Transfert vers le tunisien, avec IC 95 % | **jeu tunisien non terminé au gel du 29/11, mesure ajoutée après le gel** : fuite `union_seuil` 43,6 % [37,3 ; 49,7] (PERSONNE 90 %), arabe 48,6 %, arabizi 38,6 % | 60 passages rédigés par Ali ; 2ᵉ annotation à l'aveugle par Boutheina (kappa 0,636) ; arbitrage par Ali seul |
 | Anonymisation avec le modèle retenu par le Lot C | **XLM-R v4.1 non mesuré en anonymisation, gel sur v4** | le Lot C a retenu v4.1 (0,837) après le gel de l'anonymisation du 24/11 |
 | Robustesse du système gelé (G6, système (b)) | **robustesse du système gelé non mesurée (prédictions XLM-R des jeux perturbés non disponibles au gel)** | aucune prédiction XLM-R des jeux perturbés sur `origin` |
 | N3 ≤ 50 % pour une perte de fiche ≤ 3 pt (G5) | **non atteint** : N3 100 % (texte et fiche) | règle fixée d'avance, appliquée telle quelle |
