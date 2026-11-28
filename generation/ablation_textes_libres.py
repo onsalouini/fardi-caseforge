@@ -6,6 +6,7 @@ pas le code du Lot C : il appelle ``caseforge.models.xlmr_ner`` tel quel en lui 
 sortie à part (``xlmr_v41_…``), pour ne jamais écraser les prédictions v4.
 
     python generation/ablation_textes_libres.py entrainer --seed 13      # puis 42 et 2026 (≈ 25 min par graine, CPU)
+    python generation/ablation_textes_libres.py entrainer --seed 42 --garder-modele   # modèle gardé pour le test
     python generation/ablation_textes_libres.py comparer                 # -> reports/lot_d_gold_textes_libres_xlmr.md
 
 Règle de décision fixée AVANT le résultat : le v4.1 devient le modèle Gold s'il n'est pas moins bon au global
@@ -34,7 +35,7 @@ SYSTEMES = {
 SORTIE = Path("reports/lot_d_gold_textes_libres_xlmr.md")
 
 
-def entrainer(graine: int) -> None:
+def entrainer(graine: int, garder_modele: bool = False) -> None:
     """Entraîne XLM-R (mêmes réglages que le v4 : bornes ponctuation) sur le train v4.1, sans toucher au Lot C."""
     if not TRAIN_V41.exists():
         raise SystemExit(f"{TRAIN_V41} absent : le Lot A doit d'abord geler le train v4.1.")
@@ -47,6 +48,8 @@ def entrainer(graine: int) -> None:
 
     xlmr.prefixe = prefixe  # sorties xlmr_v41_… : les prédictions v4 ne sont jamais écrasées
     sys.argv = ["xlmr_ner", "--version", "v4", "--bornes", "ponctuation", "--seed", str(graine)]
+    if garder_modele:  # modèle gardé dans runs/xlmr_v41_s<graine>/meilleur (évaluation finale sur le test)
+        sys.argv.append("--garder-modele")
     xlmr.main()
 
 
@@ -136,10 +139,11 @@ def main() -> None:
     sous = ap.add_subparsers(dest="etape", required=True)
     e = sous.add_parser("entrainer")
     e.add_argument("--seed", type=int, required=True, choices=GRAINES)
+    e.add_argument("--garder-modele", action="store_true", help="garde le modèle (runs/xlmr_v41_s<graine>/meilleur)")
     sous.add_parser("comparer")
     args = ap.parse_args()
     if args.etape == "entrainer":
-        entrainer(args.seed)
+        entrainer(args.seed, args.garder_modele)
     else:
         print(comparer())
 

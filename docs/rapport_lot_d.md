@@ -86,6 +86,9 @@ par la règle « Relevés ».
    qui refuse d'inventer est pénalisé sur ces éléments, sans doute aussi au test gelé (même générateur, non lu).
 2. **Méthode** : la règle « Relevés » et le contrôle ont été mis au point sur le dev (analyse d'erreurs) : gains à
    confirmer sur le test gelé. Le LLM (7 B, 4 bits) demande un GPU ; 0 repli sur le gabarit en 105 générations Silver.
+   **Décision d'équipe (28/11)** : l'évaluation finale unique sur le test gelé mesure la fiche par **gabarit** (lot D),
+   pas la fiche LLM, qui demanderait de faire lire le test hors du seul script autorisé, sur GPU : les chiffres du LLM
+   restent ceux du dev.
 3. **Évaluation** : métrique lexicale (une paraphrase fidèle peut compter comme erreur) ; accord humain faible sur
    données (42 %) et faisabilité (22 %), dû à des sévérités différentes ; pour les 10 fiches du pipeline, la feuille de
    notation montrait le document de référence au lieu de l'anonymisation du lot B (biais signalé).
