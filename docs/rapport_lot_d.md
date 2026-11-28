@@ -102,3 +102,19 @@ par la règle « Relevés ».
    coûte 3,7 points de F1 à la fiche (seuil de 3) : elle reste désactivée (`generaliser: false`), et le texte comme la
    fiche restent ré-identifiables par secteur + produit + équipement (N3 21 / 21). La fiche reste une **proposition** à
    valider par un enseignant.
+
+## 8. Évaluation finale sur le test gelé (à compléter après l'exécution unique)
+
+Pré-enregistrement : `experiments.md` (28/11). Une seule exécution, `reports/final_eval_test.md` ; aucune décision
+ne se prend après. Pour le lot D, le test mesure la fiche par **gabarit** (la fiche LLM reste mesurée au dev).
+
+| Mesure (F1 des éléments) | Dev | Test | Lecture |
+|---|---|---|---|
+| Fiche par gabarit, entrées de référence | 0,93 | [à compléter] | [à compléter] |
+| Pipeline complet (Bronze) | 0,76 | [à compléter] | [à compléter] |
+| Pipeline Silver | 0,79 | [à compléter] | [à compléter] |
+
+Par langue (fiche par gabarit) : fr 0,94 / ar 0,89 / en 0,96 au dev ; test : [à compléter].
+
+**Hypothèse H3** (la fiche par gabarit reste proche du dev, malgré les « six mois » des fiches de référence) :
+[confirmée / non démontrée / infirmée : à compléter].

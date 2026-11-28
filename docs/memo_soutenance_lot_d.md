@@ -99,6 +99,9 @@ gain démontré pour 2 graines sur 3, aucune perte ; la règle fixée d'avance r
 0,555 → 0,568 : non démontrable sur 3 documents. CONTRAINTE baisse (0,975 → 0,919), DONNEE_SENSIBLE monte (0,758 →
 0,898).
 
+**Et sur le test gelé ?** « La fiche par gabarit obtient [à compléter] sur le test, contre 0,93 au dev : notre
+hypothèse H3, écrite avant la mesure, est [à compléter]. »
+
 **Pourquoi la fiche LLM n'est-elle pas évaluée sur le test ?** Le test gelé ne se lit que par un seul script, exécuté
 une seule fois ; le LLM demande un GPU (Kaggle). Plutôt que de faire sortir le test vers un autre environnement, nous
 avons choisi, avant l'évaluation, de mesurer sur le test la fiche par gabarit et de garder les chiffres du LLM au dev.
