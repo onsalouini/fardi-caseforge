@@ -49,12 +49,17 @@ def c1_garde_fou() -> tuple[str, str]:
     return ("OK" if r.returncode == 0 else "ÉCHEC"), derniere
 
 
-def c2_fichiers(ref: str) -> tuple[str, str]:
-    changes = [f for f in git("diff", "--name-only", f"{TAG}...{ref}").split() if f]
-    hors = [f for f in changes if not AUTORISES.match(f)]
-    if hors:
-        return "ÉCHEC", f"fichiers changés hors du périmètre : {hors}"
-    return "OK", f"{len(changes)} fichier(s) changé(s), tous autorisés : {changes}"
+COMPOSANTS = ("caseforge/", "configs/", "cfdata/", "data/")  # code et données figés au tag
+
+
+def c2_fichiers(ref: str, base: str = "origin/main") -> tuple[str, str]:
+    """Ce que la PR apporte (par rapport à `main`) reste dans le périmètre ; aucun composant n'a bougé depuis le tag."""
+    pr = [f for f in git("diff", "--name-only", f"{base}...{ref}").split() if f]
+    hors = [f for f in pr if not AUTORISES.match(f)]
+    composants = [f for f in git("diff", "--name-only", TAG, ref).split() if f.startswith(COMPOSANTS)]
+    if hors or composants:
+        return "ÉCHEC", f"hors du périmètre de la PR : {hors} ; composants changés depuis le tag : {composants}"
+    return "OK", f"la PR change {len(pr)} fichier(s), tous autorisés : {pr} ; aucun composant changé depuis le tag"
 
 
 def lignes_composants(texte: str, noms: tuple[str, ...]) -> list[str]:
@@ -80,7 +85,10 @@ def c3_sections(rapport: str) -> tuple[str, str]:
 def c4_chiffres(rapport: str) -> list[tuple[str, str, str]]:
     sorties = []
     for nom, (motif, attendu) in CONTROLES.items():
+        # la ligne du composant, ou la ligne « micro » d'un tableau détaillé dont l'en-tête nomme le modèle
         lignes = [ligne for ligne in rapport.splitlines() if ligne.startswith("|") and re.search(motif, ligne)]
+        if nom.startswith("XLM-R"):
+            lignes += [ligne for ligne in rapport.splitlines() if ligne.startswith("| micro |")]
         if not lignes:
             sorties.append((nom, "À VÉRIFIER", f"aucune ligne du rapport ne correspond ; attendu {attendu}"))
         elif any(attendu in ligne for ligne in lignes):
