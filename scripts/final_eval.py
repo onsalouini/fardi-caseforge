@@ -318,7 +318,7 @@ def evaluer(split: str) -> list[str]:
         "| NER Gold | C | XLM-R v4.1 s42 + bornes | règles B3 | F1 micro token ↑ | "
         f"{fr(b3['global']['micro']['f1'])} | "
         f"**{fr(x41['global']['micro']['f1'])}** (Δ {bs['delta']:+.3f} [{bs['ic95'][0]:+.3f} ; "
-        f"{bs['ic95'][1]:+.3f}]) | {len(gold)} passages |"
+        f"{bs['ic95'][1]:+.3f}], XLM-R v4 s42 {fr(x4['global']['micro']['f1'])}) | {len(gold)} passages |"
     )
     lang8 = (
         "| NER Gold (XLM-R v4.1) | F1 micro | "
