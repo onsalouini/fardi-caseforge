@@ -193,6 +193,39 @@ def bootstrap_documents(
     return ecart, diffs[int(0.025 * n)], diffs[int(0.975 * n) - 1]
 
 
+# modèles XLM-R du NER Gold (Lot C), hors Git : figés au pré-enregistrement du 28/11, graine 42
+MODELES_XLMR = {
+    "v4.1": RACINE / "runs" / "xlmr_v41_s42" / "meilleur",  # modèle Gold (section 8)
+    "v4": RACINE / "runs" / "xlmr_v4_s42" / "meilleur",  # entrée de l'anonymisation Gold (section 2 bis, Lot B)
+}
+
+
+def predire_xlmr(chemin: Path, rows: list[dict]) -> list[dict]:
+    """Prédictions XLM-R comme `xlmr_ner.entrainer` : sous-mots → spans, puis post-traitement des bornes
+    « ponctuation » (`bornes_xlmr.post_traiter`, `mots=False`). Aucun réglage : modèle chargé tel quel."""
+    import torch
+    from transformers import AutoModelForTokenClassification, AutoTokenizer
+
+    from caseforge.models.bornes_xlmr import post_traiter
+    from caseforge.models.xlmr_ner import TAGS, spans_depuis_sous_mots
+
+    if not chemin.exists():
+        raise FileNotFoundError(f"modèle absent : {chemin} (voir le pré-enregistrement du 28/11, experiments.md)")
+    tok = AutoTokenizer.from_pretrained(chemin)
+    model = AutoModelForTokenClassification.from_pretrained(chemin).eval()
+    sortie = []
+    for r in rows:
+        enc = tok(r["text"], truncation=True, max_length=256, return_offsets_mapping=True, return_tensors="pt")
+        off = [tuple(o) for o in enc.pop("offset_mapping")[0].tolist()]
+        with torch.no_grad():
+            logits = model(**enc).logits[0]
+        spans = spans_depuis_sous_mots(r["text"], off, [TAGS[i] for i in logits.argmax(-1).tolist()])
+        sortie.append(
+            {"passage_id": r["passage_id"], "entities": post_traiter(r["text"], spans, ponctuation=True, mots=False)}
+        )
+    return sortie
+
+
 def evaluer(split: str) -> list[str]:
     """Évalue les 7 composants sur `split` ; renvoie les lignes du rapport. Imports lourds faits ici seulement."""
     __import__("torch")  # avant sklearn/scipy : sinon c10.dll peut échouer sous Windows (conflit OpenMP, Lot C)
@@ -225,7 +258,8 @@ def evaluer(split: str) -> list[str]:
     langues: list[str] = []  # lignes du tableau 2
 
     # 1. entités : B3 contre B1
-    b3 = evaluate(gold, predire(gold), absents_vides=True)["token"]
+    b3_pred = predire(gold)
+    b3 = evaluate(gold, b3_pred, absents_vides=True)["token"]
     b1_pred = [
         {**g, "entities": [{**e, "text": g["text"][e["start"] : e["end"]]} for e in prelabel(g["text"])]} for g in gold
     ]
@@ -242,6 +276,59 @@ def evaluer(split: str) -> list[str]:
         "| Entités (règles B3) | F1 micro | " + " | ".join(fr(f1(b3["par_langue"][lg])) for lg in LANGS) + " |"
     )
     print(f"[1] entités B3 {b3['global']['micro']['f1']:.3f} (B1 {b1['global']['micro']['f1']:.3f})")
+
+    # 8. NER Gold (Lot C) : XLM-R v4.1 graine 42 + bornes « ponctuation » contre les règles B3 (section 1).
+    # Calculé ici pour que les prédictions XLM-R v4 (graine 42) existent avant la section 2 bis (Lot B) ;
+    # ses lignes sont ajoutées après la section 7.
+    from caseforge.eval.bootstrap import paired_bootstrap
+
+    pred_v41 = predire_xlmr(MODELES_XLMR["v4.1"], gold)
+    pred_v4 = predire_xlmr(MODELES_XLMR["v4"], gold)
+    fichier_xlmr_v4 = Path(tempfile.mkdtemp(prefix="caseforge_xlmr_v4_")) / f"xlmr_v4_{split}_s42.jsonl"
+    fichier_xlmr_v4.write_text("".join(json.dumps(p, ensure_ascii=False) + "\n" for p in pred_v4), encoding="utf-8")
+    x41 = evaluate(gold, pred_v41, absents_vides=True)["token"]
+    x4 = evaluate(gold, pred_v4, absents_vides=True)["token"]
+    bs = paired_bootstrap(gold, b3_pred, pred_v41, mode="token", average="micro")
+    ner_gold = [  # tableau 3 : ventilations du NER Gold
+        "## Tableau 3 · NER Gold (Lot C) : XLM-R v4.1 graine 42 + bornes, mode token",
+        "",
+        f"Bootstrap apparié par document (règles B3 → XLM-R v4.1, {bs['n_resamples']} tirages, "
+        f"{bs['n_documents']} documents) : Δ micro {bs['delta']:+.3f}, IC 95 % [{bs['ic95'][0]:+.3f} ; "
+        f"{bs['ic95'][1]:+.3f}], p = {bs['p_value']:.3f}. XLM-R v4 graine 42 (entrée de la section 2 bis) donné "
+        "pour information.",
+        "",
+        "| Groupe | Support | règles B3 | XLM-R v4 s42 | **XLM-R v4.1 s42** |",
+        "|---|---|---|---|---|",
+        f"| micro | {x41['global']['support_gold']} | {fr(b3['global']['micro']['f1'])} | "
+        f"{fr(x4['global']['micro']['f1'])} | **{fr(x41['global']['micro']['f1'])}** |",
+    ]
+    for cle, nom_groupe in (("par_langue", "langue"), ("par_source", "source")):
+        for k in sorted(x41[cle]):
+            ner_gold.append(
+                f"| {nom_groupe} {k} | {x41[cle][k]['support_gold']} | {fr(f1(b3[cle][k]) if k in b3[cle] else 0.0)} | "
+                f"{fr(f1(x4[cle][k]))} | **{fr(f1(x41[cle][k]))}** |"
+            )
+    for lab in sorted(x41["par_etiquette"]):
+        e41, e4, eb3 = x41["par_etiquette"][lab], x4["par_etiquette"].get(lab, {}), b3["par_etiquette"].get(lab, {})
+        ner_gold.append(
+            f"| {lab} | {e41['support_gold']} | {fr(eb3.get('f1', 0.0))} | {fr(e4.get('f1', 0.0))} | "
+            f"**{fr(e41['f1'])}** |"
+        )
+    l8 = (
+        "| NER Gold | C | XLM-R v4.1 s42 + bornes | règles B3 | F1 micro token ↑ | "
+        f"{fr(b3['global']['micro']['f1'])} | "
+        f"**{fr(x41['global']['micro']['f1'])}** (Δ {bs['delta']:+.3f} [{bs['ic95'][0]:+.3f} ; "
+        f"{bs['ic95'][1]:+.3f}]) | {len(gold)} passages |"
+    )
+    lang8 = (
+        "| NER Gold (XLM-R v4.1) | F1 micro | "
+        + " | ".join(fr(f1(x41["par_langue"][lg])) if lg in x41["par_langue"] else "-" for lg in LANGS)
+        + " |"
+    )
+    print(
+        f"[8] NER Gold XLM-R v4.1 s42 {x41['global']['micro']['f1']:.3f} (v4 s42 {x4['global']['micro']['f1']:.3f}, "
+        f"B3 {b3['global']['micro']['f1']:.3f}) ; prédictions v4 -> {fichier_xlmr_v4}"
+    )
 
     # 2. anonymisation : union_seuil contre aucun masquage
     langs_p = {g["passage_id"]: g["lang"] for g in gold}
@@ -434,6 +521,10 @@ def evaluer(split: str) -> list[str]:
     )
     print(f"[7] cas similaires LaBSE P@5 {p_d.mean():.2f} (TF-IDF {p_t.mean():.2f})")
 
+    # 8. NER Gold : lignes calculées après la section 1
+    lignes.append(l8)
+    langues.append(lang8)
+
     nom = "test gelé `test-gele-v3`" if split == "test" else "dev (répétition, aucun fichier de test lu)"
     return [
         f"# Évaluation finale · {nom}",
@@ -452,6 +543,8 @@ def evaluer(split: str) -> list[str]:
         "| Composant | Métrique | FR | AR | EN |",
         "|---|---|---|---|---|",
         *langues,
+        "",
+        *ner_gold,
         "",
         "Tunisien (arabe) et arabizi : absents du test ; le pipeline lève une alerte s'il en reçoit.",
     ]
