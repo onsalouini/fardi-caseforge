@@ -7,6 +7,7 @@ Aucun réglage : tous les composants sont figés (règles, seuils, modèles rée
 Composants et baselines triviales (même protocole que le dev) :
   1. entités (Lot B, règles B3) contre le pré-annotateur B1 : F1 micro, mode token, harnais officiel ;
   2. anonymisation (Lot B, `union_seuil`) contre « aucun masquage » : taux de fuite officiel ;
+     2 bis. Gold : `union_fichier` (règles ∪ XLM-R v4 s42 de la section 8, gel du 24/11) contre `union_seuil` ;
   3. type de passage (Lot C, TF-IDF caractères + position) contre la classe majoritaire du train : macro-F1 ;
      3 bis. Silver : e5 ⊕ TF-IDF + position contre le Bronze, IC bootstrap par document ;
   4. recherche du passage source (Lot C, BM25) contre le hasard : MRR, rappel@5 ;
@@ -226,6 +227,87 @@ def predire_xlmr(chemin: Path, rows: list[dict]) -> list[dict]:
     return sortie
 
 
+def anonymisation_gold(docs: list[dict], gold_fuite: list[dict], fichier: Path, ids_ner: set[str]) -> dict:
+    """Section 2 bis (Lot B) : anonymisation Gold = `union_fichier` (règles ∪ XLM-R v4 s42), options du gel Gold lues
+    dans `configs/anonymization.yaml` (gel du 24/11, `generaliser: false`), sans aucune option changée ici.
+
+    `fichier` : prédictions XLM-R v4 s42 écrites par la section 8 sur les passages de `ids_ner` (fichier NER du split).
+    Les passages des documents absents de ce fichier NER (dédoublonnés par le Lot A) n'ont pas de prédiction et
+    passent par les règles seules, comme en G4 ; tout autre passage manquant est refusé (jamais de retour silencieux
+    aux règles). Renvoie le taux de fuite officiel (IC 95 %, ventilations, sur-masquage) et la F1 stricte au caractère.
+    """
+    from caseforge.anonymization.anonymizer import anonymize_document
+    from caseforge.anonymization.detect import passages_absents, reinitialiser_passages_absents
+    from caseforge.eval.leak import f1_stricte_sensibles, taux_fuite
+    from scripts.eval_anonymization import lignes_predites
+
+    lignes = [json.loads(x) for x in fichier.read_text(encoding="utf-8").splitlines() if x.strip()]
+    couverts = {r["passage_id"] for r in lignes}
+    manquants = ids_ner - couverts
+    if manquants:
+        raise ValueError(
+            f"2 bis : {len(manquants)} passage(s) du split sans prédiction XLM-R, ex. {sorted(manquants)[:3]}"
+        )
+    reinitialiser_passages_absents()
+    sorties = [anonymize_document(d, "union_fichier", fichier_predictions=fichier) for d in docs]
+    absents = set(passages_absents(fichier))
+    imprevus = absents & ids_ner
+    if imprevus:
+        raise RuntimeError(f"2 bis : {len(imprevus)} passage(s) du split absents du fichier pendant l'anonymisation")
+    masques = {p["passage_id"]: p["masque_offsets"] for s in sorties for p in s["passages"]}
+    return {
+        "fuite": taux_fuite(gold_fuite, masques),
+        "f1": f1_stricte_sensibles(gold_fuite, lignes_predites(docs, sorties)),
+        "sans_prediction": len(absents),
+    }
+
+
+def tableau_anonymisation(seuil: dict, gold: dict) -> list[str]:
+    """Tableau 4 : anonymisation Gold contre `union_seuil`, global et ventilé (CLAUDE.md §5 et §6)."""
+
+    def pc(b: dict) -> str:
+        return f"{b['taux']:.1%} ({b['fuites']} / {b['n']})"
+
+    L = [
+        "## Tableau 4 · Anonymisation Gold (Lot B) : `union_fichier` (règles ∪ XLM-R v4 s42) contre `union_seuil`",
+        "",
+        "Options du gel Gold (24/11, `generaliser: false`) lues dans `configs/anonymization.yaml`. Fuite : une "
+        "occurrence sensible gold fuit si un de ses caractères non blancs reste visible ; IC 95 % par bootstrap des "
+        f"documents. Passages sans prédiction XLM-R (absents du fichier NER du split, règles seules) : "
+        f"{gold['sans_prediction']}.",
+        "",
+        "| Système | Fuite | IC 95 % | Totales / partielles | Sur-masquage | F1 car. |",
+        "|---|---|---|---|---|---|",
+    ]
+    for nom, r in (("`union_seuil`", seuil), ("**`union_fichier` Gold**", gold)):
+        g = r["fuite"]["global"]
+        L.append(
+            f"| {nom} | {pc(g)} | [{g['ic95'][0]:.1%} ; {g['ic95'][1]:.1%}] | {g['totales']} / {g['partielles']} | "
+            f"{r['fuite']['sur_masquage']['global']['taux']:.1%} | {fr(r['f1']['global']['f1'])} |"
+        )
+    L += [
+        "",
+        "| Tranche | Fuite `union_seuil` | Fuite Gold | F1 car. `union_seuil` | F1 car. Gold |",
+        "|---|---|---|---|---|",
+    ]
+    for axe, nom in (("par_etiquette", ""), ("par_langue", "langue "), ("par_source", "source ")):
+        for k in gold["fuite"][axe]:
+            fs, fg = seuil["fuite"][axe].get(k), gold["fuite"][axe][k]
+            f1s, f1g = seuil["f1"][axe].get(k, {}), gold["f1"][axe].get(k, {})
+            petit = " ⚠ n < 30" if fg["n"] < 30 else ""
+            L.append(
+                f"| {nom}{k}{petit} | {pc(fs) if fs else '-'} | {pc(fg)} | {fr(f1s.get('f1', 0.0))} | "
+                f"{fr(f1g.get('f1', 0.0))} |"
+            )
+    ms, mg = seuil["fuite"]["mixtes"], gold["fuite"]["mixtes"]
+    L += [
+        "",
+        f"Annexe « passages mixtes » (champ `lang`, pas de conclusion si n < 30) : {mg['n']} occurrences sensibles ; "
+        f"fuites `union_seuil` {ms['fuites']}, Gold {mg['fuites']}.",
+    ]
+    return L
+
+
 def evaluer(split: str) -> list[str]:
     """Évalue les 7 composants sur `split` ; renvoie les lignes du rapport. Imports lourds faits ici seulement."""
     __import__("torch")  # avant sklearn/scipy : sinon c10.dll peut échouer sous Windows (conflit OpenMP, Lot C)
@@ -363,6 +445,32 @@ def evaluer(split: str) -> list[str]:
         + " |"
     )
     print(f"[2] fuite {g_['taux']:.3f}, sur-masquage {fu['sur_masquage']['global']['taux']:.3f}")
+
+    # 2 bis. anonymisation Gold (Lot B) : union_fichier (règles ∪ XLM-R v4 s42, section 8) contre union_seuil
+    from caseforge.eval.leak import f1_stricte_sensibles
+    from scripts.eval_anonymization import lignes_predites
+
+    seuil = {"fuite": fu, "f1": f1_stricte_sensibles(gold_fuite, lignes_predites(docs, sorties))}
+    ag = anonymisation_gold(docs, gold_fuite, fichier_xlmr_v4, {g["passage_id"] for g in gold})
+    gg = ag["fuite"]["global"]
+    lignes.append(
+        f"| Anonymisation Gold | B | `union_fichier` (règles ∪ XLM-R v4 s42) | `union_seuil` | taux de fuite ↓ | "
+        f"{g_['taux']:.1%} | **{gg['taux']:.1%}** [{gg['ic95'][0]:.1%} ; {gg['ic95'][1]:.1%}] "
+        f"(sur-masquage {ag['fuite']['sur_masquage']['global']['taux']:.1%}, F1 car. {fr(ag['f1']['global']['f1'])}) | "
+        f"{gg['n']} occurrences |"
+    )
+    langues.append(
+        "| Anonymisation Gold | taux de fuite | "
+        + " | ".join(
+            f"{ag['fuite']['par_langue'][lg]['taux']:.1%}" if lg in ag["fuite"]["par_langue"] else "-" for lg in LANGS
+        )
+        + " |"
+    )
+    anonymisation = tableau_anonymisation(seuil, ag)
+    print(
+        f"[2 bis] anonymisation Gold : fuite {gg['taux']:.3f} ({gg['fuites']} / {gg['n']}), "
+        f"sur-masquage {ag['fuite']['sur_masquage']['global']['taux']:.3f}, F1 car. {ag['f1']['global']['f1']:.3f}"
+    )
 
     # 3. type de passage : TF-IDF caractères + position contre classe majoritaire
     clf = modele("caracteres", GRAINE).fit(avec_position(train), [r["ptype"] for r in train])
@@ -545,6 +653,8 @@ def evaluer(split: str) -> list[str]:
         *langues,
         "",
         *ner_gold,
+        "",
+        *anonymisation,
         "",
         "Tunisien (arabe) et arabizi : absents du test ; le pipeline lève une alerte s'il en reçoit.",
     ]
