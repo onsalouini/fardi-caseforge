@@ -68,6 +68,11 @@ Lot E) ; aucune annotation n'a été produite par l'assistant.
 **Qu'est-ce que vous referiez autrement ?** Mesurer la portée d'un post-traitement (où il agit) avant d'annoncer son
 gain ; ajouter des textes libres au train avant d'ajouter des synthétiques ; garder un jeu de réglage distinct du dev.
 
+**Et sur le test gelé ?** « XLM-R v4.1 (graine 42, bornes) obtient [à compléter] sur le test, contre 0,838 au dev ;
+les règles B3 [à compléter] (0,751 au dev) ; écart [à compléter], IC 95 % [à compléter]. Notre hypothèse H1, écrite
+avant la mesure (XLM-R dépasse B3, IC au-dessus de 0), est [à compléter : confirmée / non démontrée / infirmée]. »
+Source : `reports/final_eval_test.md`, section 8 et tableau 3.
+
 **Et si on ne sait pas ?** « Le dev n'a que 21 documents dont 3 textes libres : le test gelé le dira. »
 
 ## Limitations (5 dimensions)
