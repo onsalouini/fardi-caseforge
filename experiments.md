@@ -18,6 +18,12 @@ Test gelé de référence : tag `test-gele-v3` (générateur v3, après relectur
 
 Une entrée par expérience ou décision qui change les données ou les résultats, les plus récentes en haut.
 
+## 2026-12-01 · Boutheina (pour l'équipe, et pour Ali avec son accord) · chiffres du test gelé dans le tableau de bord Gold et la carte B (aucune nouvelle mesure)
+- Repris tels quels de `reports/final_eval_test.md` (exécution unique n° 1 du 01/12, commit `20c413d`) ; le test n'est pas relu.
+- `reports/gold.md` : nouvelle section 5 « Évaluation finale sur le test gelé » (NER Gold 0,776 contre B3 0,675, +0,101 [+0,063 ; +0,143], **H1 confirmée** ; anonymisation Gold 5,1 % [2,2 ; 9,1] contre `union_seuil` 12,1 % [7,0 ; 18,3], H2 dans le sens prévu, sans IC apparié ; fiche par gabarit 0,88 contre 0,93 au dev, **H3 non démontrée** ; type de passage 0,944, cas similaires P@5 0,37, pipeline 0,71 / 0,73) ; limitations, écarts et suite renumérotés (6 à 8).
+- `docs/carte_modele_lotB.md` (pour Ali, avec son accord) : section « Palier Gold · évaluation finale sur le test gelé » (tableau 4 du rapport : fuite, totales et partielles, sur-masquage, F1 caractère, ventilations par étiquette, langue et source) ; en-tête mis à jour (le test n'est plus « pas encore utilisé »). Aucun autre chiffre de la carte changé.
+- Le test ne sert plus à aucune décision.
+
 ## 2026-12-01 · Ons · Lot D · chiffres du test gelé reportés (aucune nouvelle mesure)
 - Repris tels quels de `reports/final_eval_test.md` (exécution unique n° 1 du 01/12, commit `20c413d`) dans `docs/rapport_lot_d.md` (section 8), `docs/memo_soutenance_lot_d.md` et la diapositive « Évaluation finale » ; le test n'est pas relu.
 - Fiche par gabarit (entrées de référence) : **0,88** sur le test contre 0,93 au dev (27 fiches, 0 fuite ; baseline « copie de la source » 0,09) ; par langue fr 0,89 / ar 0,88 / en 0,86 (dev 0,94 / 0,89 / 0,96). Pipeline complet 0,71 (dev 0,76) ; pipeline Silver 0,73 (dev 0,79) ; par langue fr 0,68 / ar 0,69 / en 0,82. Pas de ventilation par source dans le rapport du test.
