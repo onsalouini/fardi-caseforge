@@ -190,10 +190,10 @@ Explications : `reports/lotC_gold_explications.md` et `reports/explications/lotC
   150 passages v4 à vérifier d'abord ; contrôle d'écriture : sortie ratée du LLM repérée dans `lib_ar_500` (chinois).
 - **Usage prévu** : NER appris du système, en union avec les règles pour l'anonymisation (Lot B) ; ne pas l'utiliser
   seul sur des textes libres ou des documents scannés (pertes mesurées ci-dessus).
-- **Test gelé** (exécution unique en équipe, `scripts/final_eval.py`, section 8, modèle fixé avant : v4.1 graine 42 +
-  bornes, dev 0,838) : F1 micro [à compléter] contre B3 [à compléter] ; écart [à compléter], IC 95 % [à compléter] ;
-  H1 [à compléter]. Par langue fr / ar / en : [à compléter] ; `lib_` : [à compléter]. Source :
-  `reports/final_eval_test.md`.
+- **Test gelé** (exécution unique en équipe le 01/12, `scripts/final_eval.py` au commit 20c413d, section 8, modèle
+  fixé avant : v4.1 graine 42 + bornes, dev 0,838) : F1 micro **0,776** contre B3 0,675 ; écart **+0,101**, IC 95 %
+  [+0,063 ; +0,143], p = 0,001 (27 documents) ; **H1 confirmée**. Par langue fr / ar / en : 0,815 / 0,755 / 0,753 ;
+  `lib_` 0,575 (B3 0,490), `syn_` 0,868. XLM-R v4 graine 42 : 0,736. Source : `reports/final_eval_test.md`.
 
 ## Limites communes et considérations éthiques
 

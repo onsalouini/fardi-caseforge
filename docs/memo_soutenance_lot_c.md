@@ -68,10 +68,12 @@ Lot E) ; aucune annotation n'a été produite par l'assistant.
 **Qu'est-ce que vous referiez autrement ?** Mesurer la portée d'un post-traitement (où il agit) avant d'annoncer son
 gain ; ajouter des textes libres au train avant d'ajouter des synthétiques ; garder un jeu de réglage distinct du dev.
 
-**Et sur le test gelé ?** « XLM-R v4.1 (graine 42, bornes) obtient [à compléter] sur le test, contre 0,838 au dev ;
-les règles B3 [à compléter] (0,751 au dev) ; écart [à compléter], IC 95 % [à compléter]. Notre hypothèse H1, écrite
-avant la mesure (XLM-R dépasse B3, IC au-dessus de 0), est [à compléter : confirmée / non démontrée / infirmée]. »
-Source : `reports/final_eval_test.md`, section 8 et tableau 3.
+**Et sur le test gelé ?** « XLM-R v4.1 (graine 42, bornes) obtient **0,776** sur le test, contre 0,838 au dev ; les
+règles B3 0,675 (0,751 au dev) ; écart **+0,101**, IC 95 % [+0,063 ; +0,143], p = 0,001 (27 documents). Notre
+hypothèse H1, écrite avant la mesure (XLM-R dépasse B3, IC au-dessus de 0), est **confirmée**. Par langue : fr 0,815,
+ar 0,755, en 0,753 ; textes libres `lib_` 0,575 (B3 0,490), synthétiques 0,868. Le test confirme la baisse prévue
+(−6 points : réglages faits sur le dev) et la faiblesse sur les textes libres. » Source : `reports/final_eval_test.md`
+(exécution unique du 01/12, commit 20c413d).
 
 **Et si on ne sait pas ?** « Le dev n'a que 21 documents dont 3 textes libres : le test gelé le dira. »
 
