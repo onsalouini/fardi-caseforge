@@ -1,10 +1,10 @@
 # Tableau de bord du palier Gold (FARDI CaseForge, projet 7)
 
-**État final au 29/11/2026 : palier Gold clôturé** (tag `palier-gold`). Les quatre lots ont livré leur travail Gold sur `main` (PR n° 34 à 52). Le jeu tunisien a été terminé et mesuré **après le gel** du lot B, ce qui est déclaré comme écart au plan. Reste, en équipe : l'évaluation finale unique sur le test gelé, puis la soutenance.
+**État final au 29/11/2026 : palier Gold clôturé** (tag `palier-gold`). Les quatre lots ont livré leur travail Gold sur `main` (PR n° 34 à 52). Le jeu tunisien a été terminé et mesuré **après le gel** du lot B, ce qui est déclaré comme écart au plan. **Évaluation finale unique sur le test gelé faite le 01/12/2026, en équipe** (section 5) ; reste la soutenance.
 
 **Règles de mesure**
 - Toutes les mesures sont faites sur le **dev** (162 passages, 21 documents), qui n'a pas changé depuis le Silver, sauf le transfert vers le tunisien, mesuré sur le jeu tunisien (évaluation seulement).
-- Le test gelé (`test-gele-v3`, 206 passages) **n'a jamais été évalué**. Il le sera une seule fois, par `scripts/final_eval.py`, après ce tag.
+- Le test gelé (`test-gele-v3`, 206 passages) n'a été lu **qu'une fois**, le 01/12/2026, par `scripts/final_eval.py` (exécution n° 1, commit `20c413d`), après le tag et un pré-enregistrement (section 5).
 - Chaque chiffre renvoie au rapport qui le produit. Le détail est dans `experiments.md`.
 - Les comparaisons utilisent un bootstrap apparié par document (IC 95 %), et 3 graines (13, 42, 2026) pour les modèles appris.
 - L'usage d'assistants IA est déclaré dans chaque carte, notamment dans `docs/carte_donnees_v4.md`, section 5.
@@ -32,7 +32,7 @@ Légende : ✅ fait et mesuré · 🟡 fait en partie · ⏳ pas fait · ❌ cib
 | Transfert vers le tunisien (règle commune) | écart fr → tunisien avec IC 95 % | 60 passages (arabe et arabizi), kappa **0,636** ; fuite `union_seuil` **43,6 %** [37,3 ; 49,7] contre 6,6 % au dev, noms de personne **90 %** ; **mesuré après le gel** | ✅ après le gel, résultat négatif |
 | Abstention (règle commune) | ≥ 80 % d'abstentions correctes, aucune invention | **95 %** (40 / 42, IC [0,84 ; 0,99]), 0 invention **détectée par le contrôle lexical** | ✅ |
 | Explications (règle commune) | explications visibles dans Studio | 30 cas par gradients intégrés (lot C, modèle v4), onglet de Studio (PR n° 39) | ✅ |
-| Audit complet et Limitations (règle commune) | audits croisés et section Limitations | 4 audits croisés : C par Boutheina, B par Ons, A et intégration par Ali (17 OK, 0 bloquant), D par Ghayth (10 constats, 0 bloquant) ; limitations en section 5 | ✅ |
+| Audit complet et Limitations (règle commune) | audits croisés et section Limitations | 4 audits croisés : C par Boutheina, B par Ons, A et intégration par Ali (17 OK, 0 bloquant), D par Ghayth (10 constats, 0 bloquant) ; limitations en section 6 | ✅ |
 | Question de recherche (règle commune) | RQ1 et RQ2, 3 graines, bootstrap | **RQ1** : XLM-R v4 + bornes 0,809 contre règles 0,701 ; v4.1 0,837 (gain démontré sur 2 graines sur 3). **RQ2** : rédaction directe 4,6 % d'éléments inventés détectés contre 0 % en extraction | ✅ |
 
 **Bilan : 6 exigences tenues (dont 2 avec réserve), 1 en partie, 2 non atteintes, rapportées telles quelles.**
@@ -71,7 +71,22 @@ Même constat sur les trois jeux : **les étiquettes à anonymiser font consensu
 
 **Non mesuré** : le système d'anonymisation gelé (`union_fichier` + XLM-R) sur les jeux perturbés et sur le tunisien, faute de prédictions XLM-R pour ces textes ; la robustesse et les explications du lot C restent mesurées sur v4, pas sur v4.1.
 
-## 5. Limitations (5 dimensions)
+## 5. Évaluation finale sur le test gelé (01/12/2026)
+
+Exécution unique, en équipe (Ali, Boutheina, Ghayth, Ons), depuis le PC de Ghayth, au commit `20c413d`, après le pré-enregistrement du 28/11 (`experiments.md`) et une répétition sur le dev qui a redonné les chiffres attendus (0,838 / 0,803 / 0,9 %). Chiffres repris de [`final_eval_test.md`](final_eval_test.md), sans nouveau calcul. Test : 27 documents, 206 passages.
+
+| Brique | Dev | Test gelé | Hypothèse pré-enregistrée |
+| --- | --- | --- | --- |
+| NER Gold : XLM-R v4.1 s42 + bornes contre règles B3 (F1 micro) | 0,838 contre 0,751 | **0,776** contre 0,675 ; écart +0,101 [+0,063 ; +0,143], p = 0,001 | **H1 confirmée** |
+| Anonymisation Gold (`union_fichier` + XLM-R v4 s42) contre `union_seuil` (fuite) | 0,9 % contre 6,6 % | **5,1 %** [2,2 ; 9,1] contre 12,1 % [7,0 ; 18,3] | H2 dans le sens prévu (IC de chaque système, pas d'IC apparié) |
+| Fiche par gabarit (entrées de référence) | 0,93 | **0,88** | **H3 non démontrée** (−5 pt, pas de seuil fixé) |
+| Type de passage, e5 ⊕ TF-IDF + position (macro-F1) | 0,948 | **0,944** | — |
+| Cas similaires LaBSE (P@5) | 0,36 | **0,37** | — |
+| Pipeline complet Bronze / Silver (fiche F1) | 0,76 / 0,79 | **0,71 / 0,73** | — |
+
+**Lecture** : les deux briques Gold gardent leur avantage sur des documents jamais vus (NER +0,10 sur les règles, fuite plus que divisée par deux). Tous les scores baissent un peu : le test contient plus de textes libres (31 % des mentions d'entités contre 13 % au dev), là où le système est le plus faible (NER `lib_` 0,575, fuite Gold `lib_` 20,7 %). Non évalués sur le test : la fiche LLM (GPU), le juge, la RQ2, la robustesse et le tunisien, qui restent des mesures du dev ou de leur propre jeu.
+
+## 6. Limitations (5 dimensions)
 
 1. **Données.**
    - Les ajouts du train v4 sont synthétiques ; ceux du v4.1 sont rédigés par un LLM, pas par des enseignants. Le dev ne compte que 3 documents `lib_` : les conclusions sur les textes libres sont des tendances (l'audit D7 a fait retirer un p de 0,036 qui ne mesurait que la résolution du bootstrap).
@@ -88,9 +103,9 @@ Même constat sur les trois jeux : **les étiquettes à anonymiser font consensu
    - Les « 0 invention » signifient « aucune invention détectée par le contrôle lexical », dont le rappel face aux relecteurs est nul (audit D5).
    - Le juge hybride ne bat la base « toujours accepter » (78,8 %) que de 4,8 points (audit D6).
    - Abstention et robustesse du LLM sur une seule graine ; post-traitement des bornes trouvé sur le dev (risque faible, audit C4).
-5. **Évaluation.** Aucun chiffre Gold n'est mesuré sur le test gelé. L'évaluation finale unique se fera en équipe, après ce tag, et sera consignée dans `experiments.md`.
+5. **Évaluation.** Une seule exécution sur le test gelé, avec une graine (42) pour les modèles Gold ; la fiche LLM n'y est pas évaluée ; H3 n'avait pas de seuil chiffré (leçon : chiffrer le seuil de chaque hypothèse pré-enregistrée).
 
-## 6. Écarts au plan
+## 7. Écarts au plan
 
 | Prévu | Fait | Raison |
 | --- | --- | --- |
@@ -102,10 +117,10 @@ Même constat sur les trois jeux : **les étiquettes à anonymiser font consensu
 | Arbitrage du tunisien à deux | arbitrage par Ali seul | calendrier ; déclaré dans `experiments.md` |
 | Robustesse du système d'anonymisation gelé | non mesurée | pas de prédictions XLM-R des jeux perturbés ni du tunisien |
 
-## 7. Après le tag
+## 8. Après le tag
 
 | Qui | Quoi |
 | --- | --- |
-| Tous | évaluation finale unique sur le test gelé (`python scripts/final_eval.py --i-know-this-is-the-frozen-test`), une seule fois, consignée dans `experiments.md` |
+| Tous | ✅ évaluation finale unique sur le test gelé, faite le 01/12/2026 (section 5) |
 | Ali, Boutheina | mémos de soutenance (ceux d'Ons et de Ghayth sont sur `main`) |
 | Tous | soutenance |

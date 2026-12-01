@@ -7,8 +7,9 @@ branche `lot-b-gold`, **clôture au gel d'équipe du 29/11/2026**) : gel de l'an
 2cef770), généralisation ciblée G5 non retenue après la re-mesure G5 bis. Synthèse au gel : section « Palier Gold ·
 état au gel du 29/11/2026 » ; détail : sections « Palier Gold » ci-dessous.
 Données : jeu CaseForge du Lot A (`data/final`, tag `test-gele-v3`). Tous les réglages et résultats ci-dessous sont
-mesurés sur le **dev**. **Le test gelé n'a pas encore été utilisé : ces chiffres sont des estimations sur le dev.** Il
-le sera une seule fois, à la fin du lot, avec `scripts/final_eval.py`.
+mesurés sur le **dev**. Le test gelé a été évalué **une seule fois**, le 01/12/2026, en équipe, avec
+`scripts/final_eval.py` (exécution n° 1, commit `20c413d`) : section « Palier Gold · évaluation finale sur le test gelé ».
+Les autres sections restent des mesures du dev.
 Code écrit avec l'aide d'un assistant IA (déclaré dans le rapport) ; exécution, vérification et analyse d'erreurs
 faites par l'équipe. Aucun chiffre de cette carte n'a été recalculé : chacun cite le rapport ou l'entrée
 d'`experiments.md` d'où il vient. Une valeur absente de `reports/` et d'`experiments.md` est notée « non mesuré » ou
@@ -224,6 +225,27 @@ Annexe mixte : 4 passages pour le NER, 5 occurrences sensibles pour l'anonymisat
 - **Risques éthiques** : ceux de B6. L'interface rend l'anonymisation facile à appeler ; elle ne la rend pas sûre. **Relecture humaine obligatoire.**
 
 ---
+
+## Palier Gold · évaluation finale sur le test gelé (01/12/2026)
+
+Chiffres repris tels quels de `reports/final_eval_test.md` (tableau 4, exécution unique n° 1 du 01/12/2026 au commit
+`20c413d`, section 2 bis « Anonymisation Gold »), sans nouveau calcul ; ajoutés par Boutheina pour Ali, avec son accord.
+Test gelé `test-gele-v3` : 27 documents, 256 occurrences sensibles. Système gelé inchangé (`union_fichier`, XLM-R v4
+s42 prédit dans le script, options du gel du 24/11, `generaliser: false`).
+
+| Système | Fuite | IC 95 % | Totales / partielles | Sur-masquage | F1 car. |
+|---|---|---|---|---|---|
+| `union_seuil` (texte libre, Studio) | 12,1 % (31 / 256) | [7,0 ; 18,3] | 16 / 15 | 22,0 % | 0,573 |
+| **`union_fichier` Gold** | **5,1 % (13 / 256)** | **[2,2 ; 9,1]** | 6 / 7 | 11,9 % | 0,785 |
+
+- Par étiquette (fuite `union_seuil` → Gold) : ORG 11,5 → 1,9 %, PERSONNE 1,6 → 0,0 %, SITE 14,3 → 1,6 %,
+  DONNEE_SENSIBLE 18,8 → 13,8 % ; par langue : fr 12,0 → 5,4 %, ar 8,6 → 4,9 %, en 15,7 → 4,8 % ; par source : `syn_`
+  4,0 → 0,5 %, `lib_` 39,7 → 20,7 % ; passages mixtes 21 occurrences, 3 → 2 fuites (n < 30, pas de conclusion).
+- Dev → test (s42) : fuite Gold 0,9 → 5,1 %, `union_seuil` 6,6 → 12,1 %. La hausse vient surtout des textes libres
+  (`lib_` 20,7 % de fuite Gold sur le test) et des DONNEE_SENSIBLE.
+- H2 du pré-enregistrement (fuite Gold inférieure à `union_seuil`) : dans le sens prévu (5,1 % contre 12,1 %) ; le
+  rapport donne les IC de chaque système, pas l'IC apparié de l'écart.
+- Le test ne sert plus à aucune décision.
 
 ## Palier Gold · état au gel du 29/11/2026 (synthèse)
 
