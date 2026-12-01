@@ -245,13 +245,15 @@ s42 prédit dans le script, options du gel du 24/11, `generaliser: false`).
   (`lib_` 20,7 % de fuite Gold sur le test) et des DONNEE_SENSIBLE.
 - H2 du pré-enregistrement (fuite Gold inférieure à `union_seuil`) : dans le sens prévu (5,1 % contre 12,1 %) ; le
   rapport donne les IC de chaque système, pas l'IC apparié de l'écart.
+- Entités, règles B3 (section 1 du script, F1 micro token) : **0,675** sur le test (dev 0,751), contre 0,369 pour le
+  pré-annotateur B1 ; fr 0,702 / ar 0,592 / en 0,729 (dev 0,755 / 0,645 / 0,847).
 - Le test ne sert plus à aucune décision.
 
 ## Palier Gold · état au gel du 29/11/2026 (synthèse)
 
 Aucun réglage depuis le gel de l'anonymisation du 24/11/2026 (G4, commit 2cef770) et G5 bis (commit 93b4d83) : G6
-et la clôture sont des évaluations seulement. **Tous les chiffres sont mesurés sur le dev** ; aucun chiffre du test gelé
-n'existe (évaluation finale unique à faire avec `scripts/final_eval.py`).
+et la clôture sont des évaluations seulement. **Tous les chiffres sont mesurés sur le dev** ; ceux du test gelé (évaluation
+unique du 01/12/2026) sont dans la section précédente.
 
 - **Système gelé** (`configs/anonymization.yaml`, défaut d'`anonymize_document`) : backend `union_fichier` = règles
   (B3, règles de rappel B6c, B1 pour DONNEE_SENSIBLE) ∪ prédictions **XLM-R v4 s42** du Lot C
@@ -281,7 +283,8 @@ n'existe (évaluation finale unique à faire avec `scripts/final_eval.py`).
   4. **jeu tunisien non terminé au gel du 29/11** ; mesuré après le gel : fuite `union_seuil` 43,6 % [37,3 ; 49,7],
      PERSONNE 90 % (section G6, partie B) ;
   5. **robustesse du système gelé non mesurée** (prédictions XLM-R des jeux perturbés non disponibles au gel) ;
-  6. prédictions XLM-R pour le dev seulement : sans fichier pour le test gelé, `union_fichier` retombe sur `rules` ;
+  6. prédictions XLM-R pour le dev seulement, hors de `scripts/final_eval.py` (qui les produit pour le test) : sans
+     fichier de prédictions, `union_fichier` retombe sur `rules` ;
   7. 21 documents au dev (3 `lib_`), corpus simulé, dev réutilisé pour choisir des familles d'erreurs (section
      « Limites communes »). **Relecture humaine obligatoire.**
 - **Travail futur** :
@@ -592,7 +595,8 @@ bootstrap par document (1 000 tirages, graine 42), donné par graine pour XLM-R.
 
 ## Limites communes et considérations éthiques
 
-- **Le test gelé n'a pas encore été utilisé : ces chiffres sont des estimations sur le dev.** Le dev est petit (21 documents, dont 3 `lib_`) : les intervalles de confiance sont larges et `lib_` est mal estimé.
+- **Le test gelé confirme que le dev était optimiste** (01/12/2026) : fuite Gold 0,9 % au dev contre **5,1 %**
+  [2,2 ; 9,1] au test ; `union_seuil` 6,6 % contre 12,1 % ; B3 0,751 contre 0,675. Le dev est petit (21 documents, dont 3 `lib_`) : les intervalles de confiance sont larges et `lib_` est mal estimé.
 - Corpus principal simulé (gabarits et textes libres rédigés par IA) : les scores surestiment probablement la performance sur de vrais documents industriels ; aucune donnée partenaire n'a été utilisée.
 - Règles et seuils conçus sur le train : les mesures sur le train sont optimistes, et le dev a été réutilisé une fois pour la coréférence (section précédente).
 - **Les chiffres de fuite du dev sont optimistes.** Les corrections B6c à B6f ont été mises au point sur le train, mais elles sont **parties d'erreurs observées sur le dev** :
@@ -601,7 +605,7 @@ bootstrap par document (1 000 tirages, graine 42), donné par graine pour XLM-R.
   - B6e : écart de sur-masquage entre le train et le dev ;
   - B6f : erreurs de bordure comptées au dev.
 
-  Chaque mesure du dev a été faite une seule fois, sans réajustement, mais le choix des familles d'erreurs à corriger dépend du dev. Celui-ci n'est donc plus un échantillon tenu à part pour l'anonymisation : la fuite de 6,6 % et les 4 noms visibles sous-estiment probablement la fuite réelle. B6e et B6f n'ont changé aucun chiffre retenu ; les gains viennent de B6c (fuite 7,5 → 6,6 %) et de B6d (sur-masquage 24,5 → 21,9 %). **Le vrai chiffre sera celui du test gelé**, mesuré une seule fois à la fin du lot avec `scripts/final_eval.py`.
+  Chaque mesure du dev a été faite une seule fois, sans réajustement, mais le choix des familles d'erreurs à corriger dépend du dev. Celui-ci n'est donc plus un échantillon tenu à part pour l'anonymisation : la fuite de 6,6 % et les 4 noms visibles sous-estiment probablement la fuite réelle. B6e et B6f n'ont changé aucun chiffre retenu ; les gains viennent de B6c (fuite 7,5 → 6,6 %) et de B6d (sur-masquage 24,5 → 21,9 %). Le test gelé l'a confirmé (01/12/2026) : `union_seuil` y fuit à 12,1 % [7,0 ; 18,3].
 - L'anonymisation réduit le risque sans l'annuler : fuites résiduelles, données sensibles sans chiffre, ré-identification par le contexte. **Relecture humaine obligatoire** avant toute diffusion.
 - Étapes Silver (bilan au 14/11/2026, section « Palier Silver ») :
   - règle PRODUIT et CONTRAINTE arabes coordonnées, mises au point sur le train (B15) : faites, sans effet au dev ;
@@ -614,5 +618,5 @@ bootstrap par document (1 000 tirages, graine 42), donné par graine pour XLM-R.
   - Gold (G6, 27/11/2026) : `union_seuil` fragile aux abréviations arabes (fuite ar 5,8 → 26,1 %) ; robustesse du
     système gelé non mesurée (prédictions XLM-R des jeux perturbés non disponibles au gel) ;
   - clôture Gold (29/11/2026) : jeu tunisien non terminé au gel du 29/11, mesure ajoutée après le gel ;
-  - reste à faire : évaluation finale unique sur `test-gele-v3`, avec des prédictions XLM-R sur le test ; travaux
-    futurs listés dans la section « Palier Gold · état au gel du 29/11/2026 ».
+  - évaluation finale unique (01/12/2026) : B3 0,675, fuite `union_seuil` 12,1 %, fuite Gold **5,1 %** (section
+    « Palier Gold · évaluation finale sur le test gelé ») ; travaux futurs : section « Palier Gold · état au gel ».

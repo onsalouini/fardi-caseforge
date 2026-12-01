@@ -18,6 +18,11 @@ Test gelé de référence : tag `test-gele-v3` (générateur v3, après relectur
 
 Une entrée par expérience ou décision qui change les données ou les résultats, les plus récentes en haut.
 
+## 2026-12-01 · Ons (pour Ali, à sa demande) · Lot B · mémo de soutenance et chiffres du test (aucune nouvelle mesure)
+- `docs/memo_soutenance_lot_b.md` (nouveau) : déroulé en 3 minutes, chiffres à retenir, questions probables, Limitations en 5 dimensions ; chiffres repris de la carte B, du bilan et de `reports/final_eval_test.md`, à relire par Ali.
+- `docs/carte_modele_lotB.md` : B3 sur le test ajouté à la section du test faite par Boutheina (**0,675**, B1 0,369 ; fr 0,702 / ar 0,592 / en 0,729 ; dev 0,751) ; quatre phrases périmées corrigées (« aucun chiffre du test », « reste à faire : évaluation finale »). `results/lotb_gold/bilan_lotB_gold.md` : section « Après le gel : évaluation finale » (fuite Gold **5,1 %** [2,2 ; 9,1] contre `union_seuil` 12,1 % [7,0 ; 18,3] ; ORG 1,9 / PERSONNE 0,0 / SITE 1,6 / DONNEE_SENSIBLE 13,8 % ; fr 5,4 / ar 4,9 / en 4,8 % ; `syn_` 0,5 / `lib_` 20,7 %).
+- Test non relu ; H2 rapportée « dans le sens prévu, non démontrée statistiquement » (pas d'IC apparié de l'écart).
+
 ## 2026-12-01 · Boutheina (pour l'équipe, et pour Ali avec son accord) · chiffres du test gelé dans le tableau de bord Gold et la carte B (aucune nouvelle mesure)
 - Repris tels quels de `reports/final_eval_test.md` (exécution unique n° 1 du 01/12, commit `20c413d`) ; le test n'est pas relu.
 - `reports/gold.md` : nouvelle section 5 « Évaluation finale sur le test gelé » (NER Gold 0,776 contre B3 0,675, +0,101 [+0,063 ; +0,143], **H1 confirmée** ; anonymisation Gold 5,1 % [2,2 ; 9,1] contre `union_seuil` 12,1 % [7,0 ; 18,3], H2 dans le sens prévu, sans IC apparié ; fiche par gabarit 0,88 contre 0,93 au dev, **H3 non démontrée** ; type de passage 0,944, cas similaires P@5 0,37, pipeline 0,71 / 0,73) ; limitations, écarts et suite renumérotés (6 à 8).

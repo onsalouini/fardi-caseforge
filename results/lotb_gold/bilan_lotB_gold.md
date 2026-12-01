@@ -44,6 +44,22 @@ Système : `union_fichier` (règles ∪ XLM-R v4 s42), `fusion_fichier: bornes_d
 | N3 ≤ 50 % pour une perte de fiche ≤ 3 pt (G5) | **non atteint** : N3 100 % (texte et fiche) | règle fixée d'avance, appliquée telle quelle |
 | Gel Gold pour tout texte | Studio garde `union_seuil` pour le texte libre | XLM-R non chargé dans le pipeline |
 
+## Après le gel : évaluation finale sur le test gelé (01/12/2026)
+
+Exécution unique n° 1 (`scripts/final_eval.py`, commit `20c413d`), chiffres repris de `reports/final_eval_test.md`,
+sans nouveau calcul. Test : 27 documents, 256 occurrences sensibles.
+
+| Mesure | Dev | Test |
+|---|---|---|
+| Entités, règles B3 (F1 micro token) | 0,751 | **0,675** (B1 0,369) ; fr 0,702 / ar 0,592 / en 0,729 |
+| Fuite `union_seuil` | 6,6 % | **12,1 %** [7,0 ; 18,3] ; sur-masquage 22,0 % |
+| Fuite **Gold** (`union_fichier`, XLM-R v4 s42) | 0,9 % (s42) | **5,1 %** [2,2 ; 9,1] ; sur-masquage 11,9 % ; F1 car. 0,785 |
+| Fuite Gold par étiquette | — | ORG 1,9 / PERSONNE 0,0 / SITE 1,6 / DONNEE_SENSIBLE 13,8 % |
+| Fuite Gold par langue / source | — | fr 5,4 / ar 4,9 / en 4,8 % ; `syn_` 0,5 / `lib_` 20,7 % (12 des 13 fuites) |
+
+H2 du pré-enregistrement (fuite Gold inférieure à `union_seuil`) : dans le sens prévu, sans IC apparié de l'écart ;
+les IC des deux systèmes se recouvrent. Le dev était optimiste, comme la carte l'annonçait.
+
 ## Commits (`lot-b-gold`)
 
 G1 `86c5041`, `33677b2`, correctif CI `642b5d9` · G2 `865bdfe` · G3 `e0457cb` · G4 `a2f5bfb` (règle), `2cef770` (gel) ·
