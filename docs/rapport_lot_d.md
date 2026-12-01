@@ -103,18 +103,25 @@ par la règle « Relevés ».
    fiche restent ré-identifiables par secteur + produit + équipement (N3 21 / 21). La fiche reste une **proposition** à
    valider par un enseignant.
 
-## 8. Évaluation finale sur le test gelé (à compléter après l'exécution unique)
+## 8. Évaluation finale sur le test gelé (exécution unique du 01/12/2026)
 
-Pré-enregistrement : `experiments.md` (28/11). Une seule exécution, `reports/final_eval_test.md` ; aucune décision
-ne se prend après. Pour le lot D, le test mesure la fiche par **gabarit** (la fiche LLM reste mesurée au dev).
+Pré-enregistrement : `experiments.md` (28/11). Une seule exécution (n° 1, commit `20c413d`, quatre membres),
+`reports/final_eval_test.md` ; aucune décision ne se prend après. Pour le lot D, le test mesure la fiche par **gabarit** (la fiche LLM reste mesurée au dev).
 
 | Mesure (F1 des éléments) | Dev | Test | Lecture |
 |---|---|---|---|
-| Fiche par gabarit, entrées de référence | 0,93 | [à compléter] | [à compléter] |
-| Pipeline complet (Bronze) | 0,76 | [à compléter] | [à compléter] |
-| Pipeline Silver | 0,79 | [à compléter] | [à compléter] |
+| Fiche par gabarit, entrées de référence | 0,93 | **0,88** (27 fiches, 0 fuite) | −0,05 ; baseline « copie de la source » 0,09 |
+| Pipeline complet (Bronze) | 0,76 | **0,71** (1 fuite) | −0,05 |
+| Pipeline Silver | 0,79 | **0,73** (1 fuite) | −0,06 ; le Silver reste au-dessus du Bronze (+0,02) |
 
-Par langue (fiche par gabarit) : fr 0,94 / ar 0,89 / en 0,96 au dev ; test : [à compléter].
+Par langue (fiche par gabarit) : fr 0,94 / ar 0,89 / en 0,96 au dev ; test **0,89 / 0,88 / 0,86**. Pipeline Silver :
+fr 0,77 / ar 0,69 / en 0,91 au dev ; test 0,68 / 0,69 / 0,82. Le script ne ventile pas la fiche par source ; elle ne
+peut plus l'être, le test ne se relisant pas.
 
 **Hypothèse H3** (la fiche par gabarit reste proche du dev, malgré les « six mois » des fiches de référence) :
-[confirmée / non démontrée / infirmée : à compléter].
+**non démontrée**. Le score baisse de 5 points (0,93 → 0,88) et le pré-enregistrement ne fixait ni seuil ni intervalle
+pour « proche » : nous ne pouvons pas le déclarer confirmé. Explication plausible, **non démontrée** : le test contient
+beaucoup plus de textes libres que le dev (31 % des mentions d'entités, 177 / 573, contre 13 % au dev), là où le
+gabarit est le plus faible (0,711 au dev) ; la part due aux « six mois » des fiches de référence n'est pas mesurable
+sans relire le test. La fiche LLM n'est pas évaluée sur le test (décision du 28/11) : ses chiffres restent ceux du dev.
+Leçon pour la suite : écrire un seuil chiffré dans une hypothèse pré-enregistrée.
