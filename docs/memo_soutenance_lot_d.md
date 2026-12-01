@@ -24,6 +24,8 @@ après l'évaluation finale unique (`scripts/final_eval.py`, W13).
 5. RQ2 : rédiger directement fait inventer **4,6 %** des éléments (Gold : 0 %, IC [+1,4 ; +8,9]) et tombe à F1 0,74.
 6. Textes libres v4 : **242 passages** vérifiés (41 % en arabe), double annotation **κ = 0,695** (cible 0,70).
 7. Points faibles : textes libres **0,726** contre 0,977 ; bruit OCR **−11,2** points pour le LLM.
+8. Test gelé (exécution unique du 01/12) : fiche par gabarit **0,88** (dev 0,93), pipeline Silver 0,73 (dev 0,79) ;
+   H3 non démontrée.
 
 ## Questions probables
 
@@ -99,8 +101,10 @@ gain démontré pour 2 graines sur 3, aucune perte ; la règle fixée d'avance r
 0,555 → 0,568 : non démontrable sur 3 documents. CONTRAINTE baisse (0,975 → 0,919), DONNEE_SENSIBLE monte (0,758 →
 0,898).
 
-**Et sur le test gelé ?** « La fiche par gabarit obtient [à compléter] sur le test, contre 0,93 au dev : notre
-hypothèse H3, écrite avant la mesure, est [à compléter]. »
+**Et sur le test gelé ?** « La fiche par gabarit obtient **0,88** sur le test, contre 0,93 au dev, avec 0 fuite. Notre
+hypothèse H3 (« reste proche du dev »), écrite avant la mesure, est **non démontrée** : nous n'avions pas fixé de seuil,
+et une baisse de 5 points ne s'appelle pas « proche ». Explication plausible : le test a beaucoup plus de textes libres
+(31 % des entités contre 13 %), notre point faible connu. La leçon : écrire un seuil chiffré dans chaque hypothèse. »
 
 **Pourquoi la fiche LLM n'est-elle pas évaluée sur le test ?** Le test gelé ne se lit que par un seul script, exécuté
 une seule fois ; le LLM demande un GPU (Kaggle). Plutôt que de faire sortir le test vers un autre environnement, nous

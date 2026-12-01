@@ -18,6 +18,11 @@ Test gelé de référence : tag `test-gele-v3` (générateur v3, après relectur
 
 Une entrée par expérience ou décision qui change les données ou les résultats, les plus récentes en haut.
 
+## 2026-12-01 · Ons · Lot D · chiffres du test gelé reportés (aucune nouvelle mesure)
+- Repris tels quels de `reports/final_eval_test.md` (exécution unique n° 1 du 01/12, commit `20c413d`) dans `docs/rapport_lot_d.md` (section 8), `docs/memo_soutenance_lot_d.md` et la diapositive « Évaluation finale » ; le test n'est pas relu.
+- Fiche par gabarit (entrées de référence) : **0,88** sur le test contre 0,93 au dev (27 fiches, 0 fuite ; baseline « copie de la source » 0,09) ; par langue fr 0,89 / ar 0,88 / en 0,86 (dev 0,94 / 0,89 / 0,96). Pipeline complet 0,71 (dev 0,76) ; pipeline Silver 0,73 (dev 0,79) ; par langue fr 0,68 / ar 0,69 / en 0,82. Pas de ventilation par source dans le rapport du test.
+- **H3 non démontrée** : baisse de 5 points, et le pré-enregistrement ne fixait ni seuil ni intervalle pour « proche ». Explication plausible, non démontrée : 31 % des mentions d'entités du test sont dans des textes libres (177 / 573) contre 13 % au dev (59 / 449), là où le gabarit est le plus faible (0,711 au dev). Leçon consignée : chiffrer le seuil de chaque hypothèse pré-enregistrée.
+
 ## 2026-12-01 · Ghayth · Lot C Gold · chiffres du test gelé repris dans le mémo et la carte du modèle
 - Repris de `reports/final_eval_test.md` (exécution unique du 01/12, commit 20c413d), sans nouveau calcul : XLM-R v4.1 s42 + bornes **0,776** (dev 0,838) contre B3 0,675 (dev 0,751), écart +0,101 [+0,063 ; +0,143], p = 0,001 sur 27 documents → **H1 confirmée**. Par langue fr 0,815, ar 0,755, en 0,753 ; `lib_` 0,575 (B3 0,490), `syn_` 0,868 ; XLM-R v4 s42 0,736.
 - `docs/memo_soutenance_lot_c.md` (réponse « Et sur le test gelé ? », chiffres à retenir, phrases « le test n'a jamais été lu » mises à jour) et `docs/carte_modele_lotC.md` (C8 et introduction). Les rapports produits par scripts (`reports/lotC_gold_*.md`) ne sont pas modifiés : ils restent des mesures du dev.
