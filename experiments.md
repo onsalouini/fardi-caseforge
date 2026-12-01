@@ -18,6 +18,11 @@ Test gelé de référence : tag `test-gele-v3` (générateur v3, après relectur
 
 Une entrée par expérience ou décision qui change les données ou les résultats, les plus récentes en haut.
 
+## 2026-12-01 · Ali, Boutheina, Ghayth, Ons · ÉVALUATION FINALE sur le test gelé (test-gele-v3)
+- `python -m scripts.final_eval --i-know-this-is-the-frozen-test` au commit `20c413d`, exécution n° 1 ; composants figés, aucun réglage.
+- Résultats : `reports/final_eval_test.md` (tableaux 1 et 2, baselines triviales sur le test).
+- Le test ne doit plus servir à aucune décision ; toute nouvelle mesure se fait sur le dev.
+
 ## 2026-11-30 · Ali · Évaluation finale : section « 2 bis. Anonymisation Gold » dans `scripts/final_eval.py`
 - Fait (plan d'équipe, pré-enregistrement de la PR 55) : `anonymisation_gold` et `tableau_anonymisation` ajoutés à `scripts/final_eval.py`, exécutés après la section 8 (Lot C) qui écrit les prédictions XLM-R v4 s42 du split. `union_fichier` avec les options du gel Gold lues dans `configs/anonymization.yaml` (gel du 24/11, `generaliser: false`), aucune option changée dans le script, aucun seuil ni choix dépendant du résultat. Refus si un passage du fichier NER du split n'a pas de prédiction ; les passages des documents absents du fichier NER (9 au dev, dédoublonnés par le Lot A) passent par les règles seules, comme en G4. Sorties : ligne « Anonymisation Gold » des tableaux 1 et 2, tableau 4 (fuite, IC 95 %, totales / partielles, sur-masquage, F1 caractère, par étiquette, langue, source, annexe mixtes, contre `union_seuil`). Test : `tests/test_final_eval_anonymisation.py`.
 - Contrôle sur le dev (fonction appelée avec `reports/predictions/xlmr_v4_dev_s42.jsonl`, sans lancer `final_eval` : le modèle XLM-R n'est que sur le PC de Ghayth) : **fuite 0,9 % (2 / 213), IC [0,0 ; 3,0], sur-masquage 9,5 %, F1 caractère 0,851**, identiques à G4 pour s42 ; `union_seuil` 6,6 % (14 / 213), identique à la section 2. Aucun fichier du test lu. La répétition complète `--essai-dev` se fait sur le PC de Ghayth avant l'exécution finale.
