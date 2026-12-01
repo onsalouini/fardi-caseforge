@@ -18,6 +18,11 @@ Test gelé de référence : tag `test-gele-v3` (générateur v3, après relectur
 
 Une entrée par expérience ou décision qui change les données ou les résultats, les plus récentes en haut.
 
+## 2026-12-01 · Ghayth · Lot C Gold · chiffres du test gelé repris dans le mémo et la carte du modèle
+- Repris de `reports/final_eval_test.md` (exécution unique du 01/12, commit 20c413d), sans nouveau calcul : XLM-R v4.1 s42 + bornes **0,776** (dev 0,838) contre B3 0,675 (dev 0,751), écart +0,101 [+0,063 ; +0,143], p = 0,001 sur 27 documents → **H1 confirmée**. Par langue fr 0,815, ar 0,755, en 0,753 ; `lib_` 0,575 (B3 0,490), `syn_` 0,868 ; XLM-R v4 s42 0,736.
+- `docs/memo_soutenance_lot_c.md` (réponse « Et sur le test gelé ? », chiffres à retenir, phrases « le test n'a jamais été lu » mises à jour) et `docs/carte_modele_lotC.md` (C8 et introduction). Les rapports produits par scripts (`reports/lotC_gold_*.md`) ne sont pas modifiés : ils restent des mesures du dev.
+- Le test ne sert plus à aucune décision.
+
 ## 2026-12-01 · Ali, Boutheina, Ghayth, Ons · ÉVALUATION FINALE sur le test gelé (test-gele-v3)
 - `python -m scripts.final_eval --i-know-this-is-the-frozen-test` au commit `20c413d`, exécution n° 1 ; composants figés, aucun réglage.
 - Résultats : `reports/final_eval_test.md` (tableaux 1 et 2, baselines triviales sur le test).
