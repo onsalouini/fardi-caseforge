@@ -1,8 +1,8 @@
 # Mémo de soutenance · Lot C (Ghayth)
 
 À la soutenance (W14), « chaque membre répond sur son lot » : les réponses ci-dessous reprennent uniquement des chiffres
-du **dev** (`docs/carte_modele_lotC.md`, `reports/lotC_gold_*.md`, `experiments.md`). Les chiffres du test gelé
-s'ajouteront après l'évaluation finale unique (`scripts/final_eval.py`, W13).
+du **dev** (`docs/carte_modele_lotC.md`, `reports/lotC_gold_*.md`, `experiments.md`), sauf mention du **test gelé**,
+mesuré une seule fois en équipe le 01/12 (`reports/final_eval_test.md`).
 
 ## Déroulé en 3 minutes
 
@@ -18,9 +18,11 @@ s'ajouteront après l'évaluation finale unique (`scripts/final_eval.py`, W13).
 
 ## Les chiffres à retenir
 
-1. XLM-R Gold (train v4.1 + bornes) : **0,837 ± 0,006** (3 graines) ; train v4 + bornes 0,809 ± 0,011 ; règles B3
+1. XLM-R Gold (train v4.1 + bornes) : **0,837 ± 0,006** (3 graines) ; **test gelé 0,776** (graine 42) contre 0,675 pour
+   les règles (H1 confirmée) ; train v4 + bornes 0,809 ± 0,011 ; règles B3
    **0,701** ; CRF 0,393.
-2. Par langue : fr 0,824, **ar 0,826** (règles 0,583), en 0,777. Par source : `syn_` 0,852, **`lib_` 0,555**.
+2. Par langue (v4.1, dev) : fr 0,878, **ar 0,848** (règles 0,583), en 0,786. Par source : `syn_` 0,882, **`lib_` 0,568** ;
+   au test : fr 0,815, ar 0,755, en 0,753, `lib_` 0,575.
 3. Post-traitement des bornes : **+0,041**, démontré sur 3 graines, mais 100 % des corrections portent sur des phrases
    synthétiques (INDICATEUR suivi d'un point) ; `lib_` inchangé.
 4. Courbe d'apprentissage : 0,533 → 0,637 → 0,693 → 0,743 (25 → 100 % du train v3) : elle monte encore.
@@ -51,8 +53,9 @@ avant le résultat) donne micro 0,809 → **0,837**, gain démontré pour 2 grai
 baisse (0,975 → 0,919).
 
 **Vos chiffres ne sont-ils pas réglés sur le dev ?** En partie, et nous le disons : le point de contrôle est choisi sur le
-dev, et la règle des bornes vient de l'analyse d'erreurs du dev. C'est pourquoi le test gelé n'a jamais été lu (les
-options `--test` ont été retirées de tous les scripts du Lot C, audit H1) et ne le sera qu'une fois, en équipe.
+dev, et la règle des bornes vient de l'analyse d'erreurs du dev. C'est pourquoi le test gelé n'a été lu qu'une fois, en
+équipe, le 01/12, avec le modèle fixé avant (les options `--test` ont été retirées de tous les scripts du Lot C, audit
+H1) : XLM-R y perd 6 points (0,838 → 0,776), comme prévu, mais reste au-dessus des règles (+0,101, IC [+0,063 ; +0,143]).
 
 **Pourquoi 3 graines et un bootstrap par document ?** Une graine peut changer le score de 2 points (0,716 à 0,757 au
 Silver) ; les passages d'un même document ne sont pas indépendants, donc on tire des documents, pas des passages.

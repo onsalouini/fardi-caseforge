@@ -4,9 +4,9 @@ Responsable : Ghayth Mahmoud · co-équipière : Ons Alouini · branches `lot-c-
 `lot-c-gold`.
 Données : jeu CaseForge du Lot A (`data/final`, tag `test-gele-v3`) ; au Gold, train v4 gelé du Lot A
 (`data/gold/train_v4`, 736 passages = 496 v3 + 240 synthétiques v4, manifeste SHA-256). Le dev (162 passages) ne
-change pas. Tous les réglages et résultats ci-dessous sont mesurés sur le **dev** ; le test gelé n'a pas encore été
-utilisé : il le sera une seule fois, en équipe, par `scripts/final_eval.py` (aucun script du Lot C ne peut plus le
-lire, constat H1 levé au Gold).
+change pas. Tous les réglages et résultats ci-dessous sont mesurés sur le **dev** ; le test gelé a été utilisé une
+seule fois, en équipe, le 01/12, par `scripts/final_eval.py` (aucun script du Lot C ne peut le lire, constat H1 levé
+au Gold) : résultat dans la section C8 (« Test gelé ») et `reports/final_eval_test.md`.
 Code écrit avec l'aide d'un assistant IA (déclaré dans le rapport) ; exécution, vérification et analyse d'erreurs
 faites par l'équipe.
 
