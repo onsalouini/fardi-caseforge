@@ -18,6 +18,11 @@ Test gelé de référence : tag `test-gele-v3` (générateur v3, après relectur
 
 Une entrée par expérience ou décision qui change les données ou les résultats, les plus récentes en haut.
 
+## 2026-12-05 · Boutheina · Lot A · Platinum : ressource publiée CaseForge-Synth v4
+- `ressource/caseforge_synth_v4/` (nouveau) : les 30 documents et 240 passages synthétiques v4 (678 entités, FR 80 / EN 80 / AR 69 / mixte 11), en JSONL, BIO et CoNLL, avec 30 fiches de référence, guide d'annotation v2, fiche README (production, kappa de l'échantillon 0,821, limites), licence CC BY 4.0 et manifeste SHA-256.
+- Construit par `python -m scripts.publier_ressource_v4` à partir de `data/gold/synth_v4/` et du BIO du train v4 gelé ; refuse tout passage non synthétique. Tests : `tests/test_ressource_v4.py` (4).
+- Aucune nouvelle mesure ; `data/final/`, `cfdata/` et le test gelé ne sont pas lus.
+
 ## 2026-12-01 · Ons (pour Ali, à sa demande) · Lot B · mémo de soutenance et chiffres du test (aucune nouvelle mesure)
 - `docs/memo_soutenance_lot_b.md` (nouveau) : déroulé en 3 minutes, chiffres à retenir, questions probables, Limitations en 5 dimensions ; chiffres repris de la carte B, du bilan et de `reports/final_eval_test.md`, à relire par Ali.
 - `docs/carte_modele_lotB.md` : B3 sur le test ajouté à la section du test faite par Boutheina (**0,675**, B1 0,369 ; fr 0,702 / ar 0,592 / en 0,729 ; dev 0,751) ; quatre phrases périmées corrigées (« aucun chiffre du test », « reste à faire : évaluation finale »). `results/lotb_gold/bilan_lotB_gold.md` : section « Après le gel : évaluation finale » (fuite Gold **5,1 %** [2,2 ; 9,1] contre `union_seuil` 12,1 % [7,0 ; 18,3] ; ORG 1,9 / PERSONNE 0,0 / SITE 1,6 / DONNEE_SENSIBLE 13,8 % ; fr 5,4 / ar 4,9 / en 4,8 % ; `syn_` 0,5 / `lib_` 20,7 %).
