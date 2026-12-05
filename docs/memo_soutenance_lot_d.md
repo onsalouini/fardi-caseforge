@@ -1,8 +1,8 @@
 # Mémo de soutenance · Lot D (Ons)
 
 À la soutenance (W14), « chaque membre répond sur son lot » : les réponses ci-dessous reprennent uniquement des chiffres
-du **dev** (`docs/rapport_lot_d.md`, `reports/lot_d_gold.md`, `experiments.md`). Les chiffres du test gelé s'ajouteront
-après l'évaluation finale unique (`scripts/final_eval.py`, W13).
+du **dev** (`docs/rapport_lot_d.md`, `reports/lot_d_gold.md`, `experiments.md`), sauf ceux du test gelé, mesurés une
+seule fois le 01/12/2026 (`reports/final_eval_test.md`).
 
 ## Déroulé en 3 minutes
 
@@ -110,4 +110,5 @@ et une baisse de 5 points ne s'appelle pas « proche ». Explication plausible :
 une seule fois ; le LLM demande un GPU (Kaggle). Plutôt que de faire sortir le test vers un autre environnement, nous
 avons choisi, avant l'évaluation, de mesurer sur le test la fiche par gabarit et de garder les chiffres du LLM au dev.
 
-**Et si on ne sait pas ?** « Nous ne savons pas encore : le dev n'a que 3 textes libres ; le test gelé le dira. »
+**Et si on ne sait pas ?** « Le dev n'a que 21 documents, dont 3 textes libres ; c'est pourquoi le chiffre de référence
+est celui du test gelé : 0,88 pour la fiche par gabarit, sans fuite. »

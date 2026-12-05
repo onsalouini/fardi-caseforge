@@ -18,6 +18,11 @@ Test gelé de référence : tag `test-gele-v3` (générateur v3, après relectur
 
 Une entrée par expérience ou décision qui change les données ou les résultats, les plus récentes en haut.
 
+## 2026-12-05 · Ons · Lot D · Platinum : calibration de XLM-R v4.1 et second jeu, protocole fixé avant la mesure
+- `generation/calibration_xlmr.py` (nouveau) + `notebooks/lot_d_platinum_kaggle.ipynb` : XLM-R v4.1 (réglages du Gold, bornes ponctuation) ré-entraîné sur Kaggle pour les graines 13, 42 et 2026 ; logits des sous-mots exportés sur trois jeux de mise au point : **dev**, **dev externe** (15 % d'`externe_train`, `data/lotb/externe_dev_ids.json`, ORG / PERSONNE / SITE, jamais vu par XLM-R v4.1) et **tunisien** (60 passages annotés par des humains, évaluation seulement). Analyse sur CPU : `python generation/calibration_xlmr.py analyser`. Test gelé non lu.
+- Protocole écrit **avant** la mesure : F1 par le harnais officiel (mode token) ; ECE à 15 classes au niveau des **entités** (métrique principale ; confiance = moyenne des probabilités maximales des sous-mots de l'entité) et des sous-mots (secondaire), Brier, diagramme de fiabilité ; scaling de température ajusté par NLL, **validation croisée à 2 plis par document** sur le dev, puis la T de tout le dev appliquée telle quelle à l'externe et au tunisien ; 3 graines, moyenne ± écart-type ; ventilations par étiquette, langue et source (écriture pour le tunisien).
+- Tests : `tests/test_calibration_xlmr.py` (12) ; chaîne complète vérifiée sur CPU avec un petit modèle aléatoire (export, analyse, figure). Résultats : entrée à venir après l'exécution Kaggle.
+
 ## 2026-12-05 · Boutheina · Lot A · Platinum : ressource publiée CaseForge-Synth v4
 - `ressource/caseforge_synth_v4/` (nouveau) : les 30 documents et 240 passages synthétiques v4 (678 entités, FR 80 / EN 80 / AR 69 / mixte 11), en JSONL, BIO et CoNLL, avec 30 fiches de référence, guide d'annotation v2, fiche README (production, kappa de l'échantillon 0,821, limites), licence CC BY 4.0 et manifeste SHA-256.
 - Construit par `python -m scripts.publier_ressource_v4` à partir de `data/gold/synth_v4/` et du BIO du train v4 gelé ; refuse tout passage non synthétique. Tests : `tests/test_ressource_v4.py` (4).
