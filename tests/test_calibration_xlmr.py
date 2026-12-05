@@ -41,6 +41,13 @@ def test_fiabilite_et_brier():
     assert cx.brier([1.0, 0.0], [True, False]) == 0.0
 
 
+def test_auroc():
+    assert cx.auroc([0.9, 0.8, 0.2, 0.1], [True, True, False, False]) == pytest.approx(1.0)
+    assert cx.auroc([0.1, 0.2, 0.8, 0.9], [True, True, False, False]) == pytest.approx(0.0)
+    assert cx.auroc([0.5, 0.5], [True, False]) == pytest.approx(0.5)
+    assert math.isnan(cx.auroc([0.5], [True]))
+
+
 def test_temperature_corrige_la_surconfiance():
     # logits trop sûrs : 60 % justes avec une marge de 6 -> la température optimale est > 1
     sous_mots = [([6.0, 0.0, 0.0], 0)] * 60 + [([6.0, 0.0, 0.0], 1)] * 40

@@ -139,6 +139,25 @@ def brier(confiances: Sequence[float], justes: Sequence[bool]) -> float:
     return mean((c - j) ** 2 for c, j in zip(confiances, justes, strict=True)) if confiances else float("nan")
 
 
+def auroc(confiances: Sequence[float], justes: Sequence[bool]) -> float:
+    """Probabilité qu'une entité juste ait une confiance plus haute qu'une entité fausse (0,5 = hasard)."""
+    paires = sorted(zip(confiances, justes, strict=True))
+    n_pos = sum(justes)
+    n_neg = len(paires) - n_pos
+    if not n_pos or not n_neg:
+        return float("nan")
+    rang, somme, i = 1, 0.0, 0
+    while i < len(paires):  # rangs moyens en cas d'égalité (Mann-Whitney)
+        k = i
+        while k < len(paires) and paires[k][0] == paires[i][0]:
+            k += 1
+        moyen = rang + (k - i - 1) / 2
+        somme += moyen * sum(j for _, j in paires[i:k])
+        rang += k - i
+        i = k
+    return (somme - n_pos * (n_pos + 1) / 2) / (n_pos * n_neg)
+
+
 def nll(sous_mots: Sequence[tuple[Sequence[float], int]], temperature: float) -> float:
     """NLL moyenne du tag gold des sous-mots (logits, indice du tag gold) à une température donnée."""
     tot = 0.0
@@ -309,6 +328,7 @@ def resume_calibration(entites: list[dict], sous_mots: list[dict]) -> dict[str, 
     cs, js = [s["confiance"] for s in sous_mots], [s["juste"] for s in sous_mots]
     return {
         "ece_entites": ece(ce, je),
+        "auroc_entites": auroc(ce, je),
         "brier_entites": brier(ce, je),
         "confiance_entites": mean(ce) if ce else float("nan"),
         "exactitude_entites": mean(je) if je else float("nan"),
@@ -459,6 +479,16 @@ def rediger(pg: dict[int, dict[str, Any]], golds: dict[str, list[dict]]) -> str:
         )
     L += [
         "",
+        "**Exploratoire (non prévu au protocole du 05/12)** : la confiance sépare-t-elle les entités justes des "
+        "fausses ? AUROC des entités, confiance avant scaling : "
+        + " ; ".join(
+            f"{j} {agreger([resume_calibration(pg[g][j]['brut']['entites'], [])['auroc_entites'] for g in G])}"
+            for j in JEUX
+        )
+        + " (0,5 = hasard, 1 = séparation parfaite).",
+    ]
+    L += [
+        "",
         "Températures des plis du dev : "
         + " ; ".join(
             f"graine {g} : A {pg[g]['dev']['t_plis']['A']:.2f}, B {pg[g]['dev']['t_plis']['B']:.2f}" for g in G
@@ -491,7 +521,7 @@ def rediger(pg: dict[int, dict[str, Any]], golds: dict[str, list[dict]]) -> str:
         "",
         "## 3. Lecture",
         "",
-        "À compléter après la mesure (conclusion rédigée à partir des chiffres ci-dessus, sans les ajuster).",
+        "Lecture, décision et limites : `docs/rapport_platinum_lot_d.md` (section du rapport, une page).",
     ]
     return "\n".join(L) + "\n"
 
