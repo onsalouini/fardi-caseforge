@@ -8,7 +8,7 @@
  */
 
 var NB_FICHES = 5;
-var LIEN_FICHES = "À_RENSEIGNER : lien du dossier docs/lot_c_etude_utilite/fiches/";
+var LIEN_FICHES = "https://github.com/onsalouini/fardi-caseforge/blob/lot-c-platinum/docs/lot_c_etude_utilite/fiches/";
 var ACCORD = "J'accepte de participer";
 var LIKERT_BAS = "Pas du tout d'accord";
 var LIKERT_HAUT = "Tout à fait d'accord";

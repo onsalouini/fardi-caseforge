@@ -134,7 +134,7 @@ Une section par fiche, identique, avec `k` = 1 à 5. **Description de la section
 
 `docs/lot_c_etude_utilite/create_form.gs` crée ce formulaire à l'identique :
 1. ouvrir <https://script.google.com>, « Nouveau projet » ;
-2. coller le contenu du fichier, renseigner `LIEN_FICHES` (adresse du dossier des fiches) ;
+2. coller le contenu du fichier (`LIEN_FICHES` pointe déjà vers les fiches de la branche `lot-c-platinum`, dépôt public) ;
 3. exécuter `creerFormulaire`, autoriser l'accès à Google Forms ;
 4. l'adresse du formulaire (à envoyer) et celle de l'édition s'affichent dans le journal d'exécution ;
 5. vérifier dans les paramètres que la collecte des adresses e-mail est bien désactivée.
