@@ -42,8 +42,8 @@ GPU : `reports/predictions/lot_d/`.
 - LLM sous bruit OCR : −11,2 points, plus que le gabarit (−8,4).
 - Règle « Relevés » stricte : −3,3 points sur le pipeline, remplacée.
 
-## Reste à faire
+## Suites
 
-1. Évaluation finale unique sur le test gelé, en équipe (`scripts/final_eval.py`) ; y rappeler que les fiches de
-   référence ajoutent « six mois » (pénalité attendue pour le LLM).
+1. Fait le 01/12/2026 : évaluation finale unique sur le test gelé (`reports/final_eval_test.md`) ; fiche par gabarit
+   **0,88** (dev 0,93), 0 fuite ; H3 non démontrée (aucun seuil fixé d'avance).
 2. Signalé au lot A : le générateur des fiches de référence ajoute « Historique sur six mois » (18 / 21 au dev).
