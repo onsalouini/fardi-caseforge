@@ -78,6 +78,11 @@ ar 0,755, en 0,753 ; textes libres `lib_` 0,575 (B3 0,490), synthétiques 0,868.
 (−6 points : réglages faits sur le dev) et la faiblesse sur les textes libres. » Source : `reports/final_eval_test.md`
 (exécution unique du 01/12, commit 20c413d).
 
+**Et votre Platinum ?** « Nous voulions faire noter 5 fiches par 3 à 5 enseignants (utilité, exactitude, temps de
+correction). Faute d'enseignants disponibles, l'étude n'a pas été réalisée : nous ne rapportons aucun chiffre. Le
+protocole, le questionnaire avec consentement, les fiches tirées avec une graine fixe et le script d'analyse sont
+prêts dans `docs/lot_c_etude_utilite/` ; l'étude peut être lancée telle quelle. »
+
 **Et si on ne sait pas ?** « Le dev n'a que 21 documents dont 3 textes libres : le test gelé le dira. »
 
 ## Limitations (5 dimensions)
@@ -91,6 +96,8 @@ ar 0,755, en 0,753 ; textes libres `lib_` 0,575 (B3 0,490), synthétiques 0,868.
 3. **Évaluation** : métrique au token, harnais unique (`caseforge/eval/ner_metrics.py`) ; gain des bornes concentré
    sur un artefact synthétique ; textes libres `lib_` 0,568 contre `syn_` 0,882 ; effet du train v4 démontré pour
    1 graine sur 3, du v4.1 pour 2 graines sur 3.
+   Platinum : l'étude d'utilité auprès d'enseignants n'a pas été réalisée, faute d'enseignants disponibles ; la valeur
+   pédagogique des fiches n'est donc pas démontrée (protocole prêt : `docs/lot_c_etude_utilite/`).
 4. **Robustesse et généralisation** : bruit OCR −6,6 points et mise en page −5,2 (cible ≤ 5) ; jeu tunisien et
    code-switché du Lot B non encore livré, donc non mesuré ; robustesse mesurée sur v4, pas sur v4.1 ; PROCESSUS
    reste à 0,503.

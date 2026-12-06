@@ -18,6 +18,18 @@ Test gelé de référence : tag `test-gele-v3` (générateur v3, après relectur
 
 Une entrée par expérience ou décision qui change les données ou les résultats, les plus récentes en haut.
 
+## 2026-12-06 · Ghayth · Lot C · Platinum : étude d'utilité non réalisée (aucun enseignant disponible), version B retenue
+- Aucun enseignant hors équipe n'a pu être identifié dans les délais : aucune invitation envoyée, **aucune réponse recueillie, aucun résultat**. Le script d'analyse n'a pas été lancé (il refuse de tourner sans réponse réelle).
+- Section du rapport : version B retenue (`docs/lot_c_etude_utilite/section_rapport.md`, partie « Limites et perspectives ») ; la version A reste dans l'historique (commit `efc8387`). Mémo de soutenance : limite ajoutée (dimension Évaluation) et réponse « Et votre Platinum ? ».
+- Le protocole, le questionnaire, les 5 fiches (graine 2026) et le script d'analyse restent prêts pour une étude ultérieure.
+
+## 2026-12-06 · Ghayth · Lot C · Platinum : étude d'utilité auprès d'enseignants, protocole prêt, collecte non commencée
+- Protocole écrit avant toute collecte : `docs/lot_c_etude_utilite/protocole.md` (3 à 5 enseignants hors équipe, 5 fiches, ~25 min ; utilité et exactitude en Likert 1 à 5, erreurs relevées, temps de correction en minutes, commentaire ; consentement, identifiants anonymes E1…, droit de retrait jusqu'au 13/12, réponses brutes hors Git dans `data/lot_c/`). Questionnaire et consentement : `questionnaire.md` ; création du Google Form : `create_form.gs`.
+- Sélection reproductible : `python scripts/lot_c/select_fiches.py` (graine 2026) → 5 documents du **dev** (2 fr, 2 en, 1 ar) : F1 `syn_ar_021`, F2 `syn_en_028`, F3 `syn_en_013`, F4 `syn_fr_022`, F5 `lib_fr_06` ; fiches du pipeline Gold (type de passage e5, anonymisation `union_fichier`, gabarit v2, contrôle du Lot D), `docs/lot_c_etude_utilite/fiches/` (F1.md à F5.md, `selection.json`). Contrôle : aucune entité sensible du gold dans les 5 fiches ni dans les textes sources anonymisés ; le contrôle des ajouts et omissions signale 1 omission (F3). Second tirage identique. Test gelé non lu.
+- Analyse prévue : `python scripts/lot_c/analyze_responses.py <export.csv>` (consentement obligatoire, moyenne ± écart-type, médiane, min-max, erreurs relevées, alpha de Krippendorff ordinal si ≥ 3 évaluateurs, graphique ; commentaires écrits hors Git). Refuse de tourner sans réponse réelle consentie. Testé seulement sur `tests/fixtures/fake_responses_TEST_ONLY.csv` (données fictives, refusées sans `--fixture-test`, jamais écrites dans `docs/`).
+- **Statut de la collecte : non commencée, 0 réponse.** Aucun résultat d'utilité n'existe à ce jour. Section du rapport en deux versions (`section_rapport.md`) : A si des réponses arrivent avant le 13/12, B sinon.
+- Code écrit avec l'aide d'un assistant IA (déclaré) ; aucune réponse, note ou annotation n'a été produite par l'assistant.
+
 ## 2026-12-05 · Ons · Lot D · Platinum : calibration de XLM-R v4.1 et second jeu, résultats
 - Kaggle (branche `lot-d-platinum`, commit `ec1867b`, 3 graines) → logits dans `reports/predictions/lot_d_platinum/` ; analyse : `python generation/calibration_xlmr.py analyser` → `reports/lot_d_platinum_calibration.md`, figure `reports/figures/lot_d_platinum_fiabilite.png` ; section du rapport : `docs/rapport_platinum_lot_d.md`. Splits : dev, dev externe, tunisien ; test gelé non lu.
 - **F1 micro (mode token)** : dev **0,846 ± 0,006** (fr 0,885, ar 0,853, en 0,800 ; syn 0,891, lib 0,574) ; dev externe **0,339 ± 0,007** (P 0,337, R 0,341 ; WikiGold 0,531, ANERCorp 0,303, Europeana 0,265, SEC 0,196 ; ORG 0,269, PERSONNE 0,439, SITE 0,288) ; tunisien **0,350 ± 0,012** (arabe 0,419, arabizi 0,276).

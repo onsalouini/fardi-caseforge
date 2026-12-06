@@ -1,0 +1,80 @@
+{
+  "graine": 2026,
+  "quotas": {
+    "fr": 2,
+    "en": 2,
+    "ar": 1
+  },
+  "fichier_source": "data/final/dev.jsonl",
+  "sha256_source": "a075b2f5845a7d17836da9d892ae5d461205dfeb8ceffd47ad3bfa8025f750a9",
+  "commit": "9eb6150",
+  "pipeline": {
+    "fonction": "caseforge.pipeline.traiter",
+    "passage_ids": "ceux du dev",
+    "backend": "union_fichier",
+    "ptype": "e5",
+    "controle": true
+  },
+  "fiches": [
+    {
+      "fiche": "F1",
+      "doc_id": "syn_ar_021",
+      "langue": "ar",
+      "source": "syn",
+      "n_passages": 8,
+      "fuites_fiche": [],
+      "fuites_source_anonymisee": [],
+      "fuites_detectees_par_le_pipeline": 0,
+      "controle_ajouts": 0,
+      "controle_omissions": 0
+    },
+    {
+      "fiche": "F2",
+      "doc_id": "syn_en_028",
+      "langue": "en",
+      "source": "syn",
+      "n_passages": 9,
+      "fuites_fiche": [],
+      "fuites_source_anonymisee": [],
+      "fuites_detectees_par_le_pipeline": 0,
+      "controle_ajouts": 0,
+      "controle_omissions": 0
+    },
+    {
+      "fiche": "F3",
+      "doc_id": "syn_en_013",
+      "langue": "en",
+      "source": "syn",
+      "n_passages": 8,
+      "fuites_fiche": [],
+      "fuites_source_anonymisee": [],
+      "fuites_detectees_par_le_pipeline": 0,
+      "controle_ajouts": 0,
+      "controle_omissions": 1
+    },
+    {
+      "fiche": "F4",
+      "doc_id": "syn_fr_022",
+      "langue": "fr",
+      "source": "syn",
+      "n_passages": 8,
+      "fuites_fiche": [],
+      "fuites_source_anonymisee": [],
+      "fuites_detectees_par_le_pipeline": 0,
+      "controle_ajouts": 0,
+      "controle_omissions": 0
+    },
+    {
+      "fiche": "F5",
+      "doc_id": "lib_fr_06",
+      "langue": "fr",
+      "source": "lib",
+      "n_passages": 7,
+      "fuites_fiche": [],
+      "fuites_source_anonymisee": [],
+      "fuites_detectees_par_le_pipeline": 0,
+      "controle_ajouts": 0,
+      "controle_omissions": 0
+    }
+  ]
+}

@@ -36,3 +36,6 @@ mlruns/
 
 # --- Lot D : fiches générées (régénérées par generation/gabarit.py) ---
 generation/sorties/
+
+# Lot C Platinum : réponses brutes des enseignants (étude d utilité) et commentaires à relire, jamais versés
+data/lot_c/
